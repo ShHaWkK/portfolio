@@ -18,7 +18,7 @@ interface ClientProject {
   accent: string
 }
 
-// ── Data — 8 clients ─────────────────────────────────────────────────────────
+// ── Data ─────────────────────────────────────────────────────────
 
 const PROJECTS: ClientProject[] = [
   {
@@ -231,6 +231,85 @@ const PROJECTS: ClientProject[] = [
     confidential: true,
     accent: '#C8102E',
   },
+  {
+    id: 'thermomix',
+    number: '14',
+    client: 'Thermomix',
+    subtitle: 'Plateforme de réservation événementielle',
+    description: "Plateforme de réservation pour la Maison Thermomix (Vorwerk France) : masterclass de chefs, dîners et brunchs avec quotas par séance, liste d'attente, confirmation et rappels par email et SMS, billet QR code scanné à l'accueil, enregistrement sur place et exports Excel (tables, menus, allergies) pour les organisateurs.",
+    tags: ['Réservation', 'QR code', 'SMS', 'Stripe', 'Next.js', 'PostgreSQL'],
+    images: [],
+    year: '2026',
+    accent: '#00A64F',
+  },
+  {
+    id: 'comundi',
+    number: '15',
+    client: 'Comundi Compétences',
+    subtitle: 'Plateforme live & replay',
+    description: 'Plateforme de diffusion en direct pour Comundi Compétences : player Amazon IVS et chat temps réel côte à côte, réactions rapides, modération (suppression et épinglage de messages), replay et administration des participants.',
+    tags: ['Live', 'Amazon IVS', 'Chat temps réel', 'Replay', 'Next.js'],
+    images: [],
+    year: '2026',
+    accent: '#F28C00',
+  },
+  {
+    id: 'hsbc',
+    number: '16',
+    client: 'HSBC',
+    subtitle: 'Plateforme de webcasts sécurisés',
+    description: "Plateforme de webcasts pour des sessions internes : pages d'événement protégées, salle d'attente avec compte à rebours, dashboard opérateur (sessions, membres, statistiques) et tests de charge pour tenir les pics de connexion.",
+    tags: ['Webcast', 'Live', 'Sécurité', 'Tests de charge', 'Next.js'],
+    images: [],
+    year: '2026',
+    confidential: true,
+    accent: '#DB0011',
+  },
+  {
+    id: 'bsrq-platform',
+    number: '17',
+    client: 'BSRQ Media',
+    subtitle: 'Plateforme de streaming white-label',
+    description: "Plateforme de streaming live en marque blanche utilisée pour les événements clients : API FastAPI, dashboard opérateur Next.js, pages player embarquables, deux chaînes de diffusion (CDN et AWS IVS), URLs signées et jetons de session à usage unique contre la réutilisation des flux.",
+    tags: ['Streaming', 'White-label', 'FastAPI', 'AWS IVS', 'CDN'],
+    images: [],
+    year: '2026',
+    accent: '#5E8EFF',
+  },
+  {
+    id: 'liveclipper',
+    number: '18',
+    client: 'BSRQ Media',
+    subtitle: 'LiveClipper — clipping en direct',
+    description: "Outil de découpe de clips pendant un live : ingestion d'un flux HLS, mémoire tampon, timeline d'édition au clavier et export des extraits, pour publier les temps forts sans attendre la fin de la diffusion.",
+    tags: ['HLS', 'Vidéo', 'Python', 'React'],
+    images: [],
+    year: '2026',
+    accent: '#14B8A6',
+  },
+  {
+    id: 'dpgplay',
+    number: '19',
+    client: "L'Oréal — DPGPlay",
+    subtitle: 'Plateforme de contenus de marque',
+    description: "Maquette fonctionnelle d'une plateforme de contenus pour les Produits Grand Public L'Oréal : profils, onboarding de préférences, recommandations personnalisées, rangées éditoriales, recherche et liste personnelle.",
+    tags: ['Streaming', 'Maquette', 'Next.js', 'TypeScript'],
+    images: [],
+    year: '2026',
+    accent: '#E8002D',
+  },
+  {
+    id: 'netcontrol',
+    number: '20',
+    client: 'NetControl',
+    subtitle: 'Outil interne',
+    description: 'Outil interne réalisé avec BSRQ Media.',
+    tags: ['Outil interne'],
+    images: [],
+    year: '2026',
+    confidential: true,
+    accent: '#22C55E',
+  },
 ]
 
 // ── Lightbox ─────────────────────────────────────────────────────────────────
@@ -371,7 +450,7 @@ const ImageGrid = ({
   const imgs = project.images
   const n = imgs.length
 
-  if (n === 0) return <NoScreenshotCard project={project} />
+  if (n === 0) return project.href ? <NoScreenshotCard project={project} /> : null
 
   const imgCell = (src: string, i: number, extraClass = '') => (
     <div
@@ -580,6 +659,9 @@ const TICKER_CLIENTS: { name: string; accent: string; logo?: string; darkLogo?: 
   { name: 'Prada',            accent: '#C8B89A', logo: '/images/logos/prada.svg' },
   { name: 'Valentino',        accent: '#B5121B', logo: '/images/logos/valentino.svg' },
   { name: 'Jean Paul Gaultier', accent: '#C8102E', logo: '/images/showcase/jpg/logo.png', darkLogo: true },
+  { name: 'Thermomix',        accent: '#00A64F' },
+  { name: 'Comundi',          accent: '#F28C00' },
+  { name: 'HSBC',             accent: '#DB0011' },
 ]
 
 const ClientTicker = () => {
