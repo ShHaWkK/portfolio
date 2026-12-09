@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import {
   Github, ExternalLink, Globe, Menu, X,
-  User, Terminal, Briefcase, Code, BookOpen, Mail,
+  User, Wrench, Flag, Briefcase, Code, BookOpen, Mail,
   Award, Cpu, ChevronRight, Shield, Layers,
 } from 'lucide-react'
 import { useLanguage } from '../hooks/useLanguage'
@@ -35,9 +35,9 @@ function useTypewriter(words: string[], speed = 70, pause = 2000) {
 
 //  Nav items ─
 const NAV = [
-  { id: 'hero',           label: 'Home',           icon: Shield },
-  { id: 'about',          label: 'About',          icon: User },
-  { id: 'skills',         label: 'Skills',         icon: Terminal },
+  { id: 'hero',           label: 'Accueil',           icon: Shield },
+  { id: 'about',          label: 'Profil',          icon: User },
+  { id: 'skills',         label: 'Compétences',    icon: Wrench },
   { id: 'experience',     label: 'Expérience',     icon: Briefcase },
   { id: 'services',       label: 'Services web',   icon: Globe },
   { id: 'showcase',       label: 'Réalisations',   icon: Layers },
@@ -95,7 +95,7 @@ const SidebarInner = ({
 
       <p className="text-white font-semibold text-sm leading-none mb-1">Alexandre UZAN</p>
       <p className="text-[11px] text-indigo-400 min-h-[15px] font-medium">
-        {typedRole}<span className="animate-blink">_</span>
+        {typedRole}
       </p>
       <p className="text-[9px] text-zinc-600 mt-2 tracking-widest uppercase">
         Paris, France
@@ -169,7 +169,7 @@ const SidebarInner = ({
           rel="noopener noreferrer"
           className="flex-1 flex items-center justify-center gap-1.5 py-1.5 text-[10px] text-zinc-500 border border-zinc-800/80 hover:border-zinc-700 hover:text-white transition-all duration-150 rounded-sm"
         >
-          <Terminal className="w-3 h-3" /> pwn
+          <Flag className="w-3 h-3" /> pwn
         </a>
       </div>
 

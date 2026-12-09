@@ -144,7 +144,7 @@ const PROJECTS: Project[] = [
     title: 'Portfolio',
     repo: 'ShHaWkK/portfolio',
     description:
-      'Ce portfolio — blog CVE/CTF, animations Framer Motion, i18n FR/EN, design terminal/cyber.',
+      'Ce portfolio — blog CVE/CTF, animations Framer Motion, i18n FR/EN, design sombre et sobre.',
     category: 'Web',
     stack: [
       { name: 'React',      color: L.React },
@@ -403,7 +403,7 @@ const ProjectCard = ({ p }: { p: Project }) => {
       layout
       whileHover={{ y: -3 }}
       transition={{ duration: 0.15 }}
-      className={`group flex flex-col border-l-2 ${cfg.border} bg-[#0D1117] border border-gray-800/60 hover:border-gray-700 transition-colors duration-200 p-5`}
+      className={`group flex flex-col bg-[#0D1117] border border-gray-800/60 hover:border-gray-700 transition-colors duration-200 p-5`}
     >
       {/* Top row — category + status + year */}
       <div className="flex items-center justify-between mb-3">
@@ -515,11 +515,11 @@ const Projects = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mb-10"
         >
-          <p className="font-code text-xs text-neon-purple mb-2 tracking-widest uppercase">~/projects</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-1">
+          <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-3 font-medium">Projets personnels</p>
+          <h2 className="font-inter font-black text-white leading-none tracking-tight" style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
             Ce que je construis
           </h2>
-          <p className="text-gray-600 text-sm max-w-md">
+          <p className="text-gray-500 mt-3 text-sm max-w-md">
             Outils de sécurité, sites web, scripts CTF — tout est open source ou lié.
           </p>
         </motion.div>

@@ -59,13 +59,6 @@ const BlogCard = ({ post, onClick }: { post: BlogPost; onClick: () => void }) =>
         style={{ background: post.coverGradient ?? `linear-gradient(135deg, ${accent}15 0%, ${accent}05 100%)` }}
       >
         <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage: `linear-gradient(to right, ${accent} 1px, transparent 1px), linear-gradient(to bottom, ${accent} 1px, transparent 1px)`,
-            backgroundSize: '20px 20px',
-          }}
-        />
-        <div
           className="absolute top-1/2 left-1/4 w-24 h-24 rounded-full blur-3xl opacity-15 pointer-events-none"
           style={{ background: accent }}
         />
@@ -176,13 +169,6 @@ const Blog = () => {
   return (
     <>
       <section id="blog" className="section bg-background relative">
-        <div
-          className="absolute inset-0 z-0 pointer-events-none"
-          style={{
-            backgroundImage: 'linear-gradient(to right, rgba(0,229,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,229,255,0.025) 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
 
         <div className="container relative z-10">
           {/* Header */}
@@ -193,11 +179,11 @@ const Blog = () => {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="mb-10"
           >
-            <p className="font-code text-xs text-neon-blue mb-2 tracking-widest uppercase">~/blog</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-1">
-              Blog &amp; Write-Ups
+            <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-3 font-medium">Blog</p>
+            <h2 className="font-inter font-black text-white leading-none tracking-tight" style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
+              Blog &amp; write-ups
             </h2>
-            <p className="text-gray-600 text-sm max-w-md">
+            <p className="text-gray-500 mt-3 text-sm max-w-md">
               Analyses CVE, write-ups CTF et notes techniques.
             </p>
           </motion.div>
@@ -270,10 +256,8 @@ const Blog = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-10 flex flex-wrap items-center justify-between gap-4 p-4 border border-gray-800/60 bg-[#0D1117] font-code text-xs"
           >
-            <div className="flex items-center gap-2 text-gray-700">
-              <span className="text-neon-green">$</span>
-              <span>ls ./blog/ | wc -l</span>
-              <span className="text-neon-blue">{BLOG_POSTS.length} articles</span>
+            <div className="text-gray-500">
+              {BLOG_POSTS.length} articles publiés
             </div>
             <div className="flex flex-wrap gap-3">
               {ALL_CATEGORIES.map(cat => {

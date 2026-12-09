@@ -154,11 +154,11 @@ const WebRealisations = () => (
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="mb-10"
       >
-        <p className="text-xs text-indigo-400 mb-2 tracking-widest uppercase font-medium">Réalisations</p>
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-1">
-          Réalisations Web
+        <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-3 font-medium">Réalisations</p>
+        <h2 className="font-inter font-black text-white leading-none tracking-tight" style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
+          Réalisations web
         </h2>
-        <p className="text-gray-600 text-sm max-w-md">
+        <p className="text-gray-500 mt-3 text-sm max-w-md">
           Projets clients — Luxe & Digital. Chaque réalisation sous accord de confidentialité.
         </p>
       </motion.div>
