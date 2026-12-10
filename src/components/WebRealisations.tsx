@@ -1,13 +1,15 @@
 import { motion } from 'framer-motion'
 import { Lock, Globe } from 'lucide-react'
+import { useL } from '../i18n/useL'
+import type { L } from '../i18n/useL'
 
 interface Realisation {
   brand:       string
   logo:        string
   accent:      string
-  type:        string
+  type:        L
   year:        string
-  description: string
+  description: L
   stack:       string[]
   featured?:   boolean
 }
@@ -17,9 +19,12 @@ const REALISATIONS: Realisation[] = [
     brand:       'Givenchy',
     logo:        '/images/logos/givenchy.svg',
     accent:      '#C9A96E',
-    type:        'Plateforme événementielle',
+    type:        { fr: 'Plateforme événementielle', en: 'Event platform' },
     year:        '2024',
-    description: 'Paris Fashion Week — invitations digitales, live streaming, espace presse accrédité, gestion des flux en temps réel.',
+    description: {
+      fr: 'Paris Fashion Week — invitations digitales, live streaming, espace presse accrédité, gestion des flux en temps réel.',
+      en: 'Paris Fashion Week — digital invitations, live streaming, accredited press area, real-time flow management.',
+    },
     stack:       ['Next.js', 'TypeScript', 'Tailwind', 'WebSocket', 'Framer Motion'],
     featured:    true,
   },
@@ -27,45 +32,60 @@ const REALISATIONS: Realisation[] = [
     brand:       "L'Oréal",
     logo:        '/images/logos/loreal.svg',
     accent:      '#FF4D8D',
-    type:        'Portail marketing B2B',
+    type:        { fr: 'Portail marketing B2B', en: 'B2B marketing portal' },
     year:        '2024',
-    description: 'Outil interne de gestion des campagnes et assets médias pour les équipes marketing mondiales.',
+    description: {
+      fr: 'Outil interne de gestion des campagnes et assets médias pour les équipes marketing mondiales.',
+      en: 'Internal tool for managing campaigns and media assets for global marketing teams.',
+    },
     stack:       ['React', 'Node.js', 'TypeScript', 'PostgreSQL'],
   },
   {
     brand:       'Prada',
     logo:        '/images/logos/prada.svg',
     accent:      '#C8B89A',
-    type:        'Site vitrine & CMS headless',
+    type:        { fr: 'Site vitrine & CMS headless', en: 'Corporate site & headless CMS' },
     year:        '2024',
-    description: 'Architecture Jamstack, Core Web Vitals 95+, internationalisation 8 régions, déploiement edge.',
+    description: {
+      fr: 'Architecture Jamstack, Core Web Vitals 95+, internationalisation 8 régions, déploiement edge.',
+      en: 'Jamstack architecture, Core Web Vitals 95+, internationalisation across 8 regions, edge deployment.',
+    },
     stack:       ['Next.js', 'Prismic', 'TypeScript', 'Tailwind'],
   },
   {
     brand:       'Valentino',
     logo:        '/images/logos/valentino.svg',
     accent:      '#B5121B',
-    type:        'E-commerce collection capsule',
+    type:        { fr: 'E-commerce collection capsule', en: 'Capsule collection e-commerce' },
     year:        '2023',
-    description: 'Boutique éphémère pour collection limitée — checkout Stripe, réservations, CMS produits.',
+    description: {
+      fr: 'Boutique éphémère pour collection limitée — checkout Stripe, réservations, CMS produits.',
+      en: 'Pop-up store for a limited collection — Stripe checkout, reservations, product CMS.',
+    },
     stack:       ['Next.js', 'Stripe', 'Sanity', 'TypeScript'],
   },
   {
     brand:       'Carolina Herrera',
     logo:        '/images/logos/carolina-herrera.svg',
     accent:      '#DB2777',
-    type:        'Expérience digitale interactive',
+    type:        { fr: 'Expérience digitale interactive', en: 'Interactive digital experience' },
     year:        '2024',
-    description: 'Lancement de collection — animations GSAP, parallax cinematique, formulaire d\'invitation VIP.',
+    description: {
+      fr: 'Lancement de collection — animations GSAP, parallax cinematique, formulaire d\'invitation VIP.',
+      en: 'Collection launch — GSAP animations, cinematic parallax, VIP invitation form.',
+    },
     stack:       ['React', 'GSAP', 'TypeScript', 'SCSS'],
   },
   {
     brand:       'Caudalie',
     logo:        '/images/logos/caudalie.svg',
     accent:      '#7C3AED',
-    type:        'Refonte e-commerce',
+    type:        { fr: 'Refonte e-commerce', en: 'E-commerce redesign' },
     year:        '2024',
-    description: 'Migration headless Shopify, optimisation conversion, Lighthouse 90+, SEO technique complet.',
+    description: {
+      fr: 'Migration headless Shopify, optimisation conversion, Lighthouse 90+, SEO technique complet.',
+      en: 'Headless Shopify migration, conversion optimisation, Lighthouse 90+, full technical SEO.',
+    },
     stack:       ['Next.js', 'Shopify', 'TypeScript', 'Tailwind'],
   },
 ]
@@ -75,7 +95,9 @@ const fade = (delay = 0) => ({
   show:   { opacity: 1, y: 0, transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1], delay } },
 })
 
-const Card = ({ r, i }: { r: Realisation; i: number }) => (
+const Card = ({ r, i }: { r: Realisation; i: number }) => {
+  const l = useL()
+  return (
   <motion.article
     variants={fade(i * 0.06)}
     initial="hidden"
@@ -105,10 +127,10 @@ const Card = ({ r, i }: { r: Realisation; i: number }) => (
           className="font-code text-[10px] font-semibold tracking-widest uppercase"
           style={{ color: r.accent }}
         >
-          {r.type}
+          {l(r.type)}
         </span>
         <p className="text-xs text-gray-500 leading-relaxed">
-          {r.description}
+          {l(r.description)}
         </p>
       </div>
 
@@ -127,7 +149,7 @@ const Card = ({ r, i }: { r: Realisation; i: number }) => (
       {/* NDA */}
       <div className="flex items-center gap-1.5 pt-3 border-t border-gray-800/50">
         <Lock className="w-2.5 h-2.5 text-gray-800" />
-        <span className="font-code text-[9px] text-gray-800">NDA — aperçu sur demande</span>
+        <span className="font-code text-[9px] text-gray-800">{l({ fr: 'NDA — aperçu sur demande', en: 'NDA — preview on request' })}</span>
       </div>
     </div>
 
@@ -137,9 +159,12 @@ const Card = ({ r, i }: { r: Realisation; i: number }) => (
       style={{ background: `radial-gradient(ellipse 80% 50% at 50% 0%, ${r.accent}10 0%, transparent 70%)` }}
     />
   </motion.article>
-)
+  )
+}
 
-const WebRealisations = () => (
+const WebRealisations = () => {
+  const l = useL()
+  return (
   <section id="realisations" className="bg-background relative py-20">
     {/* Separator */}
     <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gray-800 to-transparent" />
@@ -154,12 +179,15 @@ const WebRealisations = () => (
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="mb-10"
       >
-        <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-3 font-medium">Réalisations</p>
+        <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-3 font-medium">{l({ fr: 'Réalisations', en: 'Projects' })}</p>
         <h2 className="font-inter font-black text-white leading-none tracking-tight" style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
-          Réalisations web
+          {l({ fr: 'Réalisations web', en: 'Web projects' })}
         </h2>
         <p className="text-gray-500 mt-3 text-sm max-w-md">
-          Projets clients — Luxe & Digital. Chaque réalisation sous accord de confidentialité.
+          {l({
+            fr: 'Projets clients — Luxe & Digital. Chaque réalisation sous accord de confidentialité.',
+            en: 'Client projects — Luxury & Digital. Every project is under a non-disclosure agreement.',
+          })}
         </p>
       </motion.div>
 
@@ -178,11 +206,15 @@ const WebRealisations = () => (
       >
         <Globe className="w-3 h-3" />
         <span>
-          Toutes les réalisations sont confidentielles. Screenshots & références disponibles lors d'un entretien.
+          {l({
+            fr: "Toutes les réalisations sont confidentielles. Captures et références disponibles lors d'un entretien.",
+            en: 'All projects are confidential. Screenshots and references available during an interview.',
+          })}
         </span>
       </motion.div>
     </div>
   </section>
-)
+  )
+}
 
 export default WebRealisations

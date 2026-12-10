@@ -1,25 +1,30 @@
 import { Github, Linkedin, Flag, Globe, ArrowUpRight } from 'lucide-react'
 import { useTranslation } from '../hooks/useLanguage'
+import { useL } from '../i18n/useL'
+import type { L } from '../i18n/useL'
+import { GITHUB_URL, PWN_COLLEGE_URL, ROOTME_URL, LINKEDIN_URL } from '../config/profiles'
 
-const NAV = [
-  { label: 'Profil', href: '#about' },
-  { label: 'Parcours', href: '#experience' },
-  { label: 'Réalisations', href: '#showcase' },
-  { label: 'Projets', href: '#projects' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'Contact', href: '#contact' },
+const NAV: { label: L; href: string }[] = [
+  { label: { fr: 'Profil', en: 'About' }, href: '#about' },
+  { label: { fr: 'Parcours', en: 'Career' }, href: '#experience' },
+  { label: { fr: 'Réalisations', en: 'Client work' }, href: '#showcase' },
+  { label: { fr: 'Projets', en: 'Projects' }, href: '#projects' },
+  { label: { fr: 'Blog & veille CVE', en: 'Blog & CVE watch' }, href: '#blog' },
+  { label: { fr: 'Contact', en: 'Contact' }, href: '#contact' },
 ]
 
 const LINKS = [
-  { label: 'GitHub', href: 'https://github.com/ShHaWkK', icon: Github },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/alexandre-uzan', icon: Linkedin },
-  { label: 'pwn.college', href: 'https://pwn.college/hacker/ShHawk', icon: Flag },
+  { label: 'GitHub', href: GITHUB_URL, icon: Github },
+  { label: 'LinkedIn', href: LINKEDIN_URL, icon: Linkedin },
+  { label: 'pwn.college', href: PWN_COLLEGE_URL, icon: Flag },
+  ...(ROOTME_URL ? [{ label: 'Root-Me', href: ROOTME_URL, icon: Flag }] : []),
   { label: 'ajmtech.fr', href: 'https://ajmtech.fr', icon: Globe },
 ]
 
 const Footer = () => {
   const year = new Date().getFullYear()
   const { t, isLoading } = useTranslation()
+  const l = useL()
   const copyright = isLoading ? `© ${year} Alexandre UZAN.` : t('common').footer.copyright(year)
 
   return (
@@ -30,34 +35,34 @@ const Footer = () => {
         <div>
           <p className="font-inter font-black text-white text-2xl tracking-tight">Alexandre UZAN</p>
           <p className="text-sm text-gray-500 mt-2 max-w-sm leading-relaxed">
-            Ingénieur cybersécurité et développeur fullstack, basé à Paris. Plateformes web sur mesure via ajmtech.fr.
+            {l({ fr: 'Ingénieur cybersécurité et développeur fullstack, basé à Paris. Plateformes web sur mesure via ajmtech.fr.', en: 'Cybersecurity engineer and fullstack developer based in Paris. Custom web platforms via ajmtech.fr.' })}
           </p>
         </div>
 
-        <nav aria-label="Pied de page">
+        <nav aria-label={l({ fr: 'Pied de page', en: 'Footer' })}>
           <p className="text-[11px] uppercase tracking-[0.2em] text-gray-600 mb-4">Navigation</p>
           <ul className="grid grid-cols-2 gap-y-2.5 gap-x-6">
             {NAV.map(n => (
               <li key={n.href}>
-                <a href={n.href} className="text-sm text-gray-400 hover:text-white transition-colors">{n.label}</a>
+                <a href={n.href} className="text-sm text-gray-400 hover:text-white transition-colors">{l(n.label)}</a>
               </li>
             ))}
           </ul>
         </nav>
 
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-gray-600 mb-4">Ailleurs</p>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-gray-600 mb-4">{l({ fr: 'Ailleurs', en: 'Elsewhere' })}</p>
           <ul className="space-y-2.5">
-            {LINKS.map(l => (
-              <li key={l.href}>
+            {LINKS.map(link => (
+              <li key={link.href}>
                 <a
-                  href={l.href}
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-colors"
                 >
-                  <l.icon className="w-4 h-4 text-gray-600 group-hover:text-indigo-400 transition-colors" />
-                  {l.label}
+                  <link.icon className="w-4 h-4 text-gray-600 group-hover:text-indigo-400 transition-colors" />
+                  {link.label}
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-60 transition-opacity" />
                 </a>
               </li>
@@ -68,7 +73,7 @@ const Footer = () => {
 
       <div className="mt-14 pt-6 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600">
         <p>{copyright}</p>
-        <p>Conçu et développé par Alexandre Uzan</p>
+        <p>{l({ fr: 'Conçu et développé par Alexandre Uzan', en: 'Designed and built by Alexandre Uzan' })}</p>
       </div>
     </footer>
   )

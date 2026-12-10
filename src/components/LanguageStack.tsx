@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion'
+import { useL } from '../i18n/useL'
+import type { L } from '../i18n/useL'
 
 // Language bars — inspired by github-linguist breakdown
 // Percentages are indicative of relative experience across repos
@@ -14,9 +16,9 @@ const LANG_BARS = [
 ]
 
 // Domain groups — chip display
-const GROUPS = [
+const GROUPS: { label: L; accent: string; langs: { name: string; color: string }[] }[] = [
   {
-    label:   'Security',
+    label:   { fr: 'Sécurité', en: 'Security' },
     accent:  '#FF4444',
     langs: [
       { name: 'Python',     color: '#3572A5' },
@@ -28,7 +30,7 @@ const GROUPS = [
     ],
   },
   {
-    label:   'Frontend',
+    label:   { fr: 'Frontend', en: 'Frontend' },
     accent:  '#22D3EE',
     langs: [
       { name: 'TypeScript', color: '#3178c6' },
@@ -40,7 +42,7 @@ const GROUPS = [
     ],
   },
   {
-    label:   'Backend',
+    label:   { fr: 'Backend', en: 'Backend' },
     accent:  '#00FF9D',
     langs: [
       { name: 'FastAPI',    color: '#009688' },
@@ -51,7 +53,7 @@ const GROUPS = [
     ],
   },
   {
-    label:   'Infra & Tools',
+    label:   { fr: 'Infra & outils', en: 'Infra & tools' },
     accent:  '#9A4DFF',
     langs: [
       { name: 'Docker',     color: '#0db7ed' },
@@ -76,7 +78,9 @@ const itemFade = (i: number) => ({
   show:   { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 } },
 })
 
-const LanguageStack = () => (
+const LanguageStack = () => {
+  const tr = useL()
+  return (
   <section id="languages" className="bg-[#0D1117] relative py-20">
     <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gray-800 to-transparent" />
 
@@ -92,10 +96,10 @@ const LanguageStack = () => (
       >
         <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-3 font-medium">Stack</p>
         <h2 className="font-inter font-black text-white leading-none tracking-tight" style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
-          Stack & langages
+          {tr({ fr: 'Stack & langages', en: 'Stack & languages' })}
         </h2>
         <p className="text-gray-500 mt-3 text-sm">
-          Distribution mesurée sur l'ensemble des repositories publics.
+          {tr({ fr: "Répartition mesurée sur l'ensemble de mes dépôts GitHub publics.", en: 'Breakdown measured across all my public GitHub repositories.' })}
         </p>
       </motion.div>
 
@@ -111,12 +115,12 @@ const LanguageStack = () => (
         >
           {/* Section label */}
           <div className="text-[11px] text-zinc-600 mb-6 border-b border-zinc-800/60 pb-4 tracking-widest uppercase font-medium">
-            Distribution par langage · 203 repositories
+            {tr({ fr: 'Répartition par langage · 203 dépôts', en: 'By language · 203 repositories' })}
           </div>
 
           {/* Stacked colour bar */}
           <div className="flex h-2.5 w-full rounded-sm overflow-hidden mb-7 gap-px">
-            {LANG_BARS.filter(l => l.name !== 'Other').map((l) => (
+            {LANG_BARS.filter(b => b.name !== 'Other').map((l) => (
               <motion.div
                 key={l.name}
                 custom={l.pct}
@@ -169,8 +173,8 @@ const LanguageStack = () => (
 
           {/* Footer */}
           <div className="mt-8 text-[11px] text-zinc-700 border-t border-zinc-800/60 pt-4 space-y-1">
-            <div>203 repositories analysés · 8 langages détectés</div>
-            <div className="text-zinc-600">Profil : <span className="text-indigo-400/70">Fullstack + Security</span></div>
+            <div>{tr({ fr: '203 dépôts analysés · 8 langages détectés', en: '203 repositories analysed · 8 languages detected' })}</div>
+            <div className="text-zinc-600">{tr({ fr: 'Profil', en: 'Profile' })} : <span className="text-indigo-400/70">{tr({ fr: 'Fullstack + sécurité', en: 'Fullstack + security' })}</span></div>
           </div>
         </motion.div>
 
@@ -178,7 +182,7 @@ const LanguageStack = () => (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {GROUPS.map((g, gi) => (
             <motion.div
-              key={g.label}
+              key={g.label.en}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
@@ -189,7 +193,7 @@ const LanguageStack = () => (
               <div className="flex items-center gap-2">
                 <div className="w-1 h-4 rounded-full shrink-0" style={{ background: g.accent }} />
                 <span className="font-code text-[11px] font-semibold tracking-widest uppercase text-gray-500">
-                  {g.label}
+                  {tr(g.label)}
                 </span>
               </div>
 
@@ -220,5 +224,6 @@ const LanguageStack = () => (
     </div>
   </section>
 )
+}
 
 export default LanguageStack

@@ -3,68 +3,38 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import {
   Github, ExternalLink, Globe, Menu, X,
   User, Wrench, Flag, Briefcase, Code, BookOpen, Mail,
-  Award, Cpu, ChevronRight, Shield, Layers,
+  Award, ChevronRight, Shield, Layers,
 } from 'lucide-react'
-import { useLanguage } from '../hooks/useLanguage'
-import type { Language } from '../hooks/useLanguage'
-
-//  Typewriter 
-function useTypewriter(words: string[], speed = 70, pause = 2000) {
-  const [displayed, setDisplayed] = useState('')
-  const [wordIdx, setWordIdx]     = useState(0)
-  const [deleting, setDeleting]   = useState(false)
-
-  useEffect(() => {
-    const current = words[wordIdx] ?? ''
-    let t: ReturnType<typeof setTimeout>
-    if (!deleting && displayed.length < current.length) {
-      t = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), speed)
-    } else if (!deleting && displayed.length === current.length) {
-      t = setTimeout(() => setDeleting(true), pause)
-    } else if (deleting && displayed.length > 0) {
-      t = setTimeout(() => setDisplayed(current.slice(0, displayed.length - 1)), speed / 2)
-    } else {
-      setDeleting(false)
-      setWordIdx(i => (i + 1) % words.length)
-    }
-    return () => clearTimeout(t)
-  }, [displayed, deleting, wordIdx, words, speed, pause])
-
-  return displayed
-}
+import { useL } from '../i18n/useL'
+import type { L } from '../i18n/useL'
+import LangToggle from './LangToggle'
+import { GITHUB_URL, PWN_COLLEGE_URL, ROOTME_URL } from '../config/profiles'
 
 //  Nav items ─
-const NAV = [
-  { id: 'hero',           label: 'Accueil',           icon: Shield },
-  { id: 'about',          label: 'Profil',          icon: User },
-  { id: 'skills',         label: 'Compétences',    icon: Wrench },
-  { id: 'experience',     label: 'Expérience',     icon: Briefcase },
-  { id: 'services',       label: 'Services web',   icon: Globe },
-  { id: 'showcase',       label: 'Réalisations',   icon: Layers },
-  { id: 'projects',       label: 'Projets',        icon: Code },
-  { id: 'blog',           label: 'Blog / CVE',     icon: BookOpen },
-  { id: 'certifications', label: 'Certifications', icon: Award },
-  { id: 'technologies',   label: 'Technologies',   icon: Cpu },
-  { id: 'contact',        label: 'Contact',        icon: Mail },
+const NAV: { id: string; label: L; icon: typeof Shield }[] = [
+  { id: 'hero',           label: { fr: 'Accueil', en: 'Home' },                 icon: Shield },
+  { id: 'about',          label: { fr: 'Profil', en: 'About' },                 icon: User },
+  { id: 'skills',         label: { fr: 'Compétences', en: 'Skills' },           icon: Wrench },
+  { id: 'experience',     label: { fr: 'Expérience', en: 'Experience' },        icon: Briefcase },
+  { id: 'services',       label: { fr: 'Services web', en: 'Web services' },    icon: Globe },
+  { id: 'showcase',       label: { fr: 'Réalisations', en: 'Client work' },     icon: Layers },
+  { id: 'projects',       label: { fr: 'Projets', en: 'Projects' },             icon: Code },
+  { id: 'blog',           label: { fr: 'Blog & veille CVE', en: 'Blog & CVE watch' }, icon: BookOpen },
+  { id: 'certifications', label: { fr: 'Formation', en: 'Education' },          icon: Award },
+  { id: 'contact',        label: { fr: 'Contact', en: 'Contact' },              icon: Mail },
 ]
-
-const ROLES = ['Développeur Fullstack', 'Ingénieur Cybersécurité', 'Consultant Web']
 
 //  Inner sidebar (shared desktop + mobile) ─
 interface InnerProps {
   activeSection: string
   scrollTo: (id: string) => void
-  typedRole: string
   scaleX: ReturnType<typeof useTransform<number, number>>
-  language: Language
-  setLanguage: (l: Language) => void
   onClose?: () => void
 }
 
-const SidebarInner = ({
-  activeSection, scrollTo, typedRole, scaleX,
-  language, setLanguage, onClose,
-}: InnerProps) => (
+const SidebarInner = ({ activeSection, scrollTo, scaleX, onClose }: InnerProps) => {
+  const l = useL()
+  return (
   <div className="flex flex-col h-full select-none">
 
     {/*  Profile  */}
@@ -72,7 +42,7 @@ const SidebarInner = ({
       {onClose && (
         <button
           type="button"
-          aria-label="Fermer le menu"
+          aria-label={l({ fr: 'Fermer le menu', en: 'Close menu' })}
           onClick={onClose}
           className="absolute top-4 right-4 p-1.5 text-gray-600 hover:text-gray-300 transition-colors"
         >
@@ -82,7 +52,7 @@ const SidebarInner = ({
 
       {/* Avatar */}
       <div className="relative w-14 h-14 mb-4">
-        <div className="w-full h-full rounded-full overflow-hidden border border-neon-blue/30 bg-[#111827]">
+        <div className="w-full h-full rounded-full overflow-hidden border border-zinc-700 bg-[#111827]">
           <img
             src="/images/face.jpg"
             alt="Alexandre UZAN"
@@ -90,12 +60,14 @@ const SidebarInner = ({
             onError={e => { e.currentTarget.src = '/images/profile.svg' }}
           />
         </div>
-        <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-neon-green border-2 border-[#07090D]" />
+        <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-[#07090D]" />
       </div>
 
       <p className="text-white font-semibold text-sm leading-none mb-1">Alexandre UZAN</p>
-      <p className="text-[11px] text-indigo-400 min-h-[15px] font-medium">
-        {typedRole}
+      <p className="text-[11px] text-indigo-400 font-medium leading-snug">
+        {l({ fr: 'Ingénieur cybersécurité', en: 'Cybersecurity engineer' })}
+        <br />
+        {l({ fr: 'Développeur fullstack', en: 'Fullstack developer' })}
       </p>
       <p className="text-[9px] text-zinc-600 mt-2 tracking-widest uppercase">
         Paris, France
@@ -131,7 +103,7 @@ const SidebarInner = ({
             >
               <Icon className="w-3 h-3" />
             </span>
-            <span>{label}</span>
+            <span>{l(label)}</span>
             {active && <ChevronRight className="w-2.5 h-2.5 ml-auto text-zinc-500" />}
           </button>
         )
@@ -156,7 +128,7 @@ const SidebarInner = ({
       {/* Social links */}
       <div className="flex gap-2">
         <a
-          href="https://github.com/ShHaWkK"
+          href={GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 flex items-center justify-center gap-1.5 py-1.5 text-[10px] text-zinc-500 border border-zinc-800/80 hover:border-zinc-700 hover:text-white transition-all duration-150 rounded-sm"
@@ -164,25 +136,27 @@ const SidebarInner = ({
           <Github className="w-3 h-3" /> GitHub
         </a>
         <a
-          href="https://pwn.college/hacker/ShHawk"
+          href={PWN_COLLEGE_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 flex items-center justify-center gap-1.5 py-1.5 text-[10px] text-zinc-500 border border-zinc-800/80 hover:border-zinc-700 hover:text-white transition-all duration-150 rounded-sm"
         >
           <Flag className="w-3 h-3" /> pwn
         </a>
+        {ROOTME_URL && (
+          <a
+            href={ROOTME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 text-[10px] text-zinc-500 border border-zinc-800/80 hover:border-zinc-700 hover:text-white transition-all duration-150 rounded-sm"
+          >
+            <Flag className="w-3 h-3" /> Root-Me
+          </a>
+        )}
       </div>
 
-      {/* Controls */}
-      <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={() => setLanguage(language === 'fr' ? 'en' : 'fr')}
-          className="flex-1 py-1.5 text-[10px] text-zinc-500 border border-zinc-800/80 hover:border-zinc-700 hover:text-zinc-300 transition-all duration-150 rounded-sm"
-        >
-          {language === 'fr' ? 'FR → EN' : 'EN → FR'}
-        </button>
-      </div>
+      {/* Language */}
+      <LangToggle className="w-full [&>button]:flex-1" />
 
       {/* Scroll progress */}
       <div className="h-[2px] bg-gray-800/60 rounded-full overflow-hidden">
@@ -193,16 +167,15 @@ const SidebarInner = ({
       </div>
     </div>
   </div>
-)
+  )
+}
 
 //  Sidebar export ─
 const Sidebar = () => {
   const [activeSection, setActiveSection] = useState('hero')
   const [mobileOpen, setMobileOpen]       = useState(false)
-  const { language, setLanguage }         = useLanguage()
   const { scrollYProgress }               = useScroll()
   const scaleX                            = useTransform(scrollYProgress, [0, 1], [0, 1])
-  const typedRole                         = useTypewriter(ROLES)
 
   useEffect(() => {
     const observers: IntersectionObserver[] = []
@@ -225,8 +198,7 @@ const Sidebar = () => {
   }
 
   const innerProps: InnerProps = {
-    activeSection, scrollTo, typedRole, scaleX,
-    language, setLanguage,
+    activeSection, scrollTo, scaleX,
   }
 
   return (
@@ -241,7 +213,7 @@ const Sidebar = () => {
         type="button"
         onClick={() => setMobileOpen(true)}
         className="md:hidden fixed top-4 left-4 z-50 p-2 bg-[#07090D] border border-gray-800 text-gray-400 hover:text-white transition-colors rounded-sm"
-        aria-label="Open menu"
+        aria-label="Menu"
       >
         <Menu className="w-4 h-4" />
       </button>

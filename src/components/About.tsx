@@ -2,14 +2,18 @@ import { motion } from 'framer-motion'
 import { Flag, Radar, ShieldCheck, Github, ArrowUpRight } from 'lucide-react'
 import { useTranslation } from '../hooks/useLanguage'
 import SectionHeader, { sectionShell, sectionDivider, fadeUp } from './SectionHeader'
+import { useL } from '../i18n/useL'
+import { GITHUB_URL, PWN_COLLEGE_URL, ROOTME_URL } from '../config/profiles'
 
 const LINKS = [
-  { label: 'GitHub', value: 'ShHaWkK', href: 'https://github.com/ShHaWkK', icon: Github },
-  { label: 'pwn.college', value: 'ShHawk', href: 'https://pwn.college/hacker/ShHawk', icon: Flag },
+  { label: 'GitHub', value: 'ShHaWkK', href: GITHUB_URL, icon: Github },
+  { label: 'pwn.college', value: 'ShHawk', href: PWN_COLLEGE_URL, icon: Flag },
+  ...(ROOTME_URL ? [{ label: 'Root-Me', value: 'Root-Me', href: ROOTME_URL, icon: Flag }] : []),
 ]
 
 const About = () => {
   const { t, isLoading } = useTranslation()
+  const l = useL()
   if (isLoading) return <section id="about" className={`${sectionShell} min-h-[400px] bg-[#0D1117]`} />
 
   const content = t('about')
@@ -23,15 +27,15 @@ const About = () => {
   ]
 
   const facts = [
-    { label: 'Rôle', value: content.terminal.role },
+    { label: l({ fr: 'Rôle', en: 'Role' }), value: content.terminal.role },
     { label: 'Focus', value: content.terminal.focus },
-    { label: 'Statut', value: content.terminal.status },
+    { label: l({ fr: 'Statut', en: 'Status' }), value: content.terminal.status },
   ]
 
   return (
     <section id="about" className={`${sectionShell} bg-[#0D1117]`}>
       {sectionDivider}
-      <SectionHeader eyebrow="Profil" title={content.title} />
+      <SectionHeader eyebrow={l({ fr: 'Profil', en: 'About' })} title={content.title} />
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-12 lg:gap-16">
         {/* Story */}

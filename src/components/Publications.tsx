@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from '../hooks/useLanguage'
 import SectionHeader, { sectionShell, sectionDivider, fadeUp } from './SectionHeader'
+import { useL } from '../i18n/useL'
 
 interface Publication {
   id: string
@@ -15,6 +16,7 @@ interface Publication {
 
 const Publications = () => {
   const { t, isLoading } = useTranslation()
+  const l = useL()
   if (isLoading) return <section id="publications" className={`${sectionShell} min-h-[300px] bg-[#0A0C10]`} />
 
   const content = t('publications')
@@ -23,7 +25,7 @@ const Publications = () => {
   return (
     <section id="publications" className={`${sectionShell} bg-[#0A0C10]`}>
       {sectionDivider}
-      <SectionHeader eyebrow="Recherche" title={content.title} />
+      <SectionHeader eyebrow={l({ fr: 'Recherche', en: 'Research' })} title={content.title} />
 
       <div className="border-t border-zinc-800/70">
         {pubs.map((pub, i) => {
