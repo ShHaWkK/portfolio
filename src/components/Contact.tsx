@@ -7,21 +7,21 @@ import sendEmail from '../services/emailService'
 const INFO = [
   {
     icon: Mail,
-    label: 'Email',
+    key: 'email',
     value: 'auzan@ajmtech.fr',
     href: 'mailto:auzan@ajmtech.fr',
     color: '#6366F1',
   },
   {
     icon: Linkedin,
-    label: 'LinkedIn',
+    key: 'linkedin',
     value: 'alexandre-uzan',
     href: 'https://linkedin.com/in/alexandre-uzan',
     color: '#818CF8',
   },
   {
     icon: MapPin,
-    label: 'Localisation',
+    key: 'location',
     value: 'Paris, France',
     href: null,
     color: '#10B981',
@@ -42,8 +42,7 @@ const Contact = () => {
 
   if (isLoading) return null
 
-  const content       = t('contact')
-  const commonContent = t('common')
+  const content = t('contact')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -61,10 +60,10 @@ const Contact = () => {
         setFormData({ name: '', email: '', subject: '', message: '' })
         setTimeout(() => setSubmitSuccess(false), 5000)
       } else {
-        setErrorMessage(result.message)
+        setErrorMessage(content.form.error)
       }
-    } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : 'Une erreur est survenue')
+    } catch {
+      setErrorMessage(content.form.error)
     } finally {
       setIsSubmitting(false)
     }
@@ -87,8 +86,8 @@ const Contact = () => {
           viewport={{ once: true }}
           className="mb-14"
         >
-          <p className="text-xs text-indigo-400 tracking-widest uppercase mb-2 font-medium">Contact</p>
-          <h2 className="font-black text-white leading-none tracking-tight" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
+          <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-3 font-medium">Contact</p>
+          <h2 className="font-inter font-black text-white leading-none tracking-tight" style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
             {content.title}
           </h2>
           <p className="text-zinc-500 mt-3 text-sm max-w-md">
@@ -108,7 +107,7 @@ const Contact = () => {
           >
             {INFO.map(item => (
               <div
-                key={item.label}
+                key={item.key}
                 className="flex items-center gap-4 p-5 bg-[#111113] border border-zinc-800/60 hover:border-zinc-700/80 transition-colors duration-200"
               >
                 <div
@@ -118,7 +117,7 @@ const Contact = () => {
                   <item.icon className="w-4 h-4" style={{ color: item.color }} />
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-600 mb-0.5 uppercase tracking-widest font-medium">{item.label}</p>
+                  <p className="text-xs text-zinc-600 mb-0.5 uppercase tracking-widest font-medium">{content.info[item.key]}</p>
                   {item.href ? (
                     <a
                       href={item.href}
@@ -138,8 +137,8 @@ const Contact = () => {
             {/* Availability note */}
             <div className="mt-2 p-5 border border-indigo-500/20 bg-indigo-500/5">
               <p className="text-xs text-zinc-500 leading-relaxed">
-                Disponible pour des missions freelance et des opportunités CDI.
-                Réponse généralement sous <span className="text-white font-medium">24–48 h</span>.
+                {content.availability.before}{' '}
+                <span className="text-white font-medium">{content.availability.delay}</span>.
               </p>
             </div>
           </motion.div>
@@ -179,7 +178,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    placeholder="votre@email.com"
+                    placeholder={content.form.email.placeholder}
                     className={inputClass}
                   />
                 </div>
@@ -196,6 +195,7 @@ const Contact = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
+                  placeholder={content.form.subject.placeholder}
                   className={inputClass}
                 />
               </div>
@@ -232,7 +232,7 @@ const Contact = () => {
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    {commonContent?.buttons?.sendMessage || 'Envoyer le message'}
+                    {content.form.send}
                   </>
                 )}
               </button>

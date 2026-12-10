@@ -82,9 +82,24 @@ export default {
     command: "ls -la ~/experience/",
     experiences: [
       {
+        role: "Work-study — SOC Analyst & Developer",
+        company: "BSRQ MEDIA",
+        period: "10/2025 - Present",
+        commandId: "EXP_0x00",
+        description: [
+          "Real-time SIEM monitoring, incident triage and escalation",
+          "Investigation of security events (EDR, IDS/IPS, firewall, logs)",
+          "Threat hunting and response playbooks (SOAR)",
+          "Phishing/malware analysis and incident reports",
+          "Tooling and automation development (TSX/React, Prisma, Azure Functions)",
+          "Security-oriented scripts and services in Rust and Python",
+          "Collection and correlation pipelines (Azure, databases)"
+        ]
+      },
+      {
         role: "System and Network Administrator (Work-Study)",
         company: "BSRQ MEDIA",
-        period: "09/2024 - Present",
+        period: "09/2024 - 10/2025",
         commandId: "EXP_0x01",
         description: [
           "Infrastructure management (Proxmox, Netgate, Aruba), WiFi & Firewall security",

@@ -31,7 +31,7 @@
 
 @layer components {
   .container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply w-full px-8 md:px-14;
     position: relative;
     z-index: 1;
   }

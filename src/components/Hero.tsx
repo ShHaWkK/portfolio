@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, ExternalLink, Shield, Code2 } from 'lucide-react'
+import { useL } from '../i18n/useL'
+import type { L } from '../i18n/useL'
 
-const STATS = [
-  { value: '3 ans',  label: 'exp. fullstack',        color: '#6366F1' },
-  { value: 'Top 5%', label: 'pwn.college',            color: '#818CF8' },
-  { value: '8+',     label: 'clients grand compte',   color: '#10B981' },
-  { value: '6+',     label: 'projets open source',    color: '#71717A' },
+const STATS: { value: L; label: L; color: string }[] = [
+  { value: { fr: '4 ans', en: '4 yrs' },   label: { fr: "d'expérience", en: 'of experience' },          color: '#6366F1' },
+  { value: { fr: 'Top 5 %', en: 'Top 5%' }, label: { fr: 'pwn.college', en: 'pwn.college' },            color: '#818CF8' },
+  { value: { fr: '8+', en: '8+' },          label: { fr: 'clients grands comptes', en: 'major clients' }, color: '#10B981' },
+  { value: { fr: '6+', en: '6+' },          label: { fr: 'projets open source', en: 'open-source projects' }, color: '#71717A' },
 ]
 
-const ROLES = [
-  { icon: Code2,   label: 'Développeur Fullstack',    sub: '3 ans d\'expérience',   color: '#6366F1' },
-  { icon: Shield,  label: 'Ingénieur Cybersécurité',  sub: 'Offensive & Défensive', color: '#818CF8' },
+const ROLES: { icon: typeof Code2; label: L; sub: L; color: string }[] = [
+  { icon: Code2,  label: { fr: 'Développeur fullstack', en: 'Fullstack developer' },      sub: { fr: "4 ans d'expérience", en: '4 years of experience' }, color: '#6366F1' },
+  { icon: Shield, label: { fr: 'Ingénieur cybersécurité', en: 'Cybersecurity engineer' }, sub: { fr: 'Offensive & défensive', en: 'Offensive & defensive' }, color: '#818CF8' },
 ]
 
 const fadeUp = (delay = 0) => ({
@@ -18,7 +20,9 @@ const fadeUp = (delay = 0) => ({
   show:   { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay } },
 })
 
-const Hero = () => (
+const Hero = () => {
+  const l = useL()
+  return (
   <section id="hero" className="relative min-h-screen flex flex-col justify-center overflow-hidden py-24">
 
     {/* Subtle ambient gradient */}
@@ -42,17 +46,17 @@ const Hero = () => (
         >
           {ROLES.map(r => (
             <div
-              key={r.label}
+              key={r.label.fr}
               className="inline-flex items-center gap-2.5 px-4 py-2 border text-sm"
               style={{ borderColor: `${r.color}25`, background: `${r.color}06` }}
             >
               <r.icon className="w-3.5 h-3.5 shrink-0" style={{ color: r.color }} />
-              <span className="font-semibold text-white text-xs">{r.label}</span>
+              <span className="font-semibold text-white text-xs">{l(r.label)}</span>
               <span
                 className="text-[10px] px-1.5 py-0.5"
                 style={{ color: r.color, background: `${r.color}12` }}
               >
-                {r.sub}
+                {l(r.sub)}
               </span>
             </div>
           ))}
@@ -66,9 +70,9 @@ const Hero = () => (
           className="font-black leading-[0.9] tracking-tight text-white mb-8"
           style={{ fontSize: 'clamp(48px, 7.5vw, 96px)' }}
         >
-          Je construis.<br />
-          Je sécurise.<br />
-          <span style={{ color: '#6366F1' }}>Je livre.</span>
+          {l({ fr: 'Je construis.', en: 'I build.' })}<br />
+          {l({ fr: 'Je sécurise.', en: 'I secure.' })}<br />
+          <span style={{ color: '#6366F1' }}>{l({ fr: 'Je livre.', en: 'I deliver.' })}</span>
         </motion.h1>
 
         {/* Description */}
@@ -78,9 +82,9 @@ const Hero = () => (
           animate="show"
           className="text-zinc-400 text-base leading-relaxed max-w-lg mb-4"
         >
-          Développeur fullstack et ingénieur cybersécurité avec{' '}
-          <span className="text-white font-semibold">3 ans d'expérience</span>{' '}
-          dans la conception d'applications web complexes — de l'architecture au déploiement.
+          {l({ fr: 'Développeur fullstack et ingénieur cybersécurité avec', en: 'Fullstack developer and cybersecurity engineer with' })}{' '}
+          <span className="text-white font-semibold">{l({ fr: "4 ans d'expérience", en: '4 years of experience' })}</span>{' '}
+          {l({ fr: "dans la conception d'applications web complexes — de l'architecture au déploiement.", en: 'building complex web applications — from architecture to deployment.' })}
         </motion.p>
 
         <motion.p
@@ -89,7 +93,7 @@ const Hero = () => (
           animate="show"
           className="text-zinc-500 text-sm leading-relaxed max-w-lg mb-10"
         >
-          Expertise sécurité offensive · Réalisations via{' '}
+          {l({ fr: 'Expertise sécurité offensive · Réalisations via', en: 'Offensive security expertise · Projects delivered via' })}{' '}
           <a
             href="https://ajmtech.fr"
             target="_blank"
@@ -98,7 +102,7 @@ const Hero = () => (
           >
             ajmtech.fr
           </a>{' '}
-          pour Givenchy, L'Oréal, Hermès, Prada, Caudalie…
+          {l({ fr: "pour Givenchy, L'Oréal, Hermès, Prada, Caudalie…", en: "for Givenchy, L'Oréal, Hermès, Prada, Caudalie…" })}
         </motion.p>
 
         {/* CTAs */}
@@ -113,7 +117,7 @@ const Hero = () => (
             onClick={() => document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' })}
             className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#09090B] font-semibold text-sm hover:bg-gray-100 transition-colors"
           >
-            Voir mes réalisations
+            {l({ fr: 'Voir mes réalisations', en: 'See my work' })}
             <ArrowRight className="w-4 h-4" />
           </button>
           <a
@@ -130,7 +134,7 @@ const Hero = () => (
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             className="inline-flex items-center gap-2 px-6 py-3 border border-zinc-800 text-zinc-500 text-sm hover:border-zinc-600 hover:text-zinc-300 transition-all"
           >
-            Me contacter
+            {l({ fr: 'Me contacter', en: 'Contact me' })}
           </button>
         </motion.div>
 
@@ -142,9 +146,9 @@ const Hero = () => (
           className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-zinc-800/30 border border-zinc-800/60 overflow-hidden"
         >
           {STATS.map(s => (
-            <div key={s.label} className="bg-[#09090B] px-5 py-5 hover:bg-[#111113] transition-colors">
-              <p className="font-black text-2xl mb-1" style={{ color: s.color }}>{s.value}</p>
-              <p className="text-[10px] text-zinc-600 leading-snug">{s.label}</p>
+            <div key={s.label.fr} className="bg-[#09090B] px-5 py-5 hover:bg-[#111113] transition-colors">
+              <p className="font-black text-2xl mb-1" style={{ color: s.color }}>{l(s.value)}</p>
+              <p className="text-[10px] text-zinc-600 leading-snug">{l(s.label)}</p>
             </div>
           ))}
         </motion.div>
@@ -186,6 +190,7 @@ const Hero = () => (
 
     </div>
   </section>
-)
+  )
+}
 
 export default Hero

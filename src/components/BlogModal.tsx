@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import type { BlogPost } from '../data/blogPosts'
 import { formatDate } from '../data/blogPosts'
+import { useL, useLang } from '../i18n/useL'
 
 interface Props {
   post: BlogPost | null
@@ -17,13 +18,13 @@ const CATEGORY_COLORS: Record<string, string> = {
   CVE:     'text-neon-red    bg-neon-red/10    border-neon-red/30',
   CTF:     'text-neon-blue   bg-neon-blue/10   border-neon-blue/30',
   Tools:   'text-neon-green  bg-neon-green/10  border-neon-green/30',
-  Notes:   'text-cyber-yellow bg-cyber-yellow/10 border-cyber-yellow/30',
+  Notes:   'text-amber-300 bg-amber-300/10 border-amber-300/30',
   Writeup: 'text-neon-purple  bg-neon-purple/10  border-neon-purple/30',
 }
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   Easy:   'text-neon-green   border-neon-green/40   bg-neon-green/5',
-  Medium: 'text-cyber-yellow border-cyber-yellow/40  bg-cyber-yellow/5',
+  Medium: 'text-amber-300 border-amber-300/40  bg-amber-300/5',
   Hard:   'text-neon-red     border-neon-red/40     bg-neon-red/5',
   Insane: 'text-neon-purple  border-neon-purple/40  bg-neon-purple/5',
 }
@@ -31,12 +32,14 @@ const DIFFICULTY_COLORS: Record<string, string> = {
 const CVSS_COLOR = (s: number) => {
   if (s >= 9.0) return { hex: '#FF3E3E', label: 'CRITICAL', tw: 'text-neon-red'     }
   if (s >= 7.0) return { hex: '#FF8C00', label: 'HIGH',     tw: 'text-orange-400'   }
-  if (s >= 4.0) return { hex: '#FFD600', label: 'MEDIUM',   tw: 'text-cyber-yellow' }
+  if (s >= 4.0) return { hex: '#FFD600', label: 'MEDIUM',   tw: 'text-amber-300' }
   return              { hex: '#00FF9D', label: 'LOW',      tw: 'text-neon-green'  }
 }
 
 //  CVE Info Card ─
 const CveCard = ({ post }: { post: BlogPost }) => {
+  const l = useL()
+  const lang = useLang()
   if (!post.cveId) return null
   const cvss  = post.cvssScore ?? 0
   const color = CVSS_COLOR(cvss)
@@ -59,13 +62,13 @@ const CveCard = ({ post }: { post: BlogPost }) => {
                 <span className="font-code text-[10px] text-gray-600 border border-gray-800 px-1.5 py-0.5">{post.cweId}</span>
               )}
               {post.exploitedInWild && (
-                <span className="flex items-center gap-1 font-code text-[10px] text-neon-red border border-neon-red/30 bg-neon-red/5 px-1.5 py-0.5">
-                  <Activity className="w-2.5 h-2.5" /> EXPLOITÉ IN THE WILD
+                <span className="flex items-center gap-1 text-[10px] text-rose-400 border border-rose-500/30 bg-rose-500/5 px-1.5 py-0.5 uppercase tracking-wide">
+                  <Activity className="w-2.5 h-2.5" /> {l({ fr: 'Exploité activement', en: 'Exploited in the wild' })}
                 </span>
               )}
             </div>
-            <p className="text-white text-sm font-semibold leading-snug group-hover:text-neon-blue transition-colors line-clamp-2">
-              {post.title}
+            <p className="text-white text-sm font-semibold leading-snug group-hover:text-indigo-300 transition-colors line-clamp-2">
+              {l(post.title)}
             </p>
           </div>
           {cvss > 0 && (
@@ -84,14 +87,14 @@ const CveCard = ({ post }: { post: BlogPost }) => {
           {post.affectedProduct && (
             <span className="flex items-center gap-1.5"><Server className="w-3 h-3" />{post.affectedProduct}</span>
           )}
-          <span className="flex items-center gap-1.5"><Calendar className="w-3 h-3" />{formatDate(post.date)}</span>
+          <span className="flex items-center gap-1.5"><Calendar className="w-3 h-3" />{formatDate(post.date, lang)}</span>
           {post.cweId && (
             <span className="flex items-center gap-1.5"><Lock className="w-3 h-3" />{post.cweId}</span>
           )}
         </div>
       </div>
-      <div className="px-5 pb-3 flex items-center gap-1 font-code text-[10px] text-gray-700 group-hover:text-neon-blue transition-colors">
-        <ExternalLink className="w-3 h-3" />Voir sur cve.org
+      <div className="px-5 pb-3 flex items-center gap-1 text-[10px] text-gray-600 group-hover:text-indigo-300 transition-colors">
+        <ExternalLink className="w-3 h-3" />{l({ fr: 'Voir sur cve.org', en: 'View on cve.org' })}
       </div>
     </a>
   )
@@ -131,7 +134,7 @@ function renderContent(raw: string): React.ReactNode[] {
             <span className="font-code text-[11px] text-gray-600">{lang || 'code'}</span>
             <div className="flex gap-1.5">
               <span className="w-2 h-2 rounded-full bg-neon-red/50" />
-              <span className="w-2 h-2 rounded-full bg-cyber-yellow/50" />
+              <span className="w-2 h-2 rounded-full bg-amber-300/50" />
               <span className="w-2 h-2 rounded-full bg-neon-green/50" />
             </div>
           </div>
@@ -176,10 +179,10 @@ function renderContent(raw: string): React.ReactNode[] {
       nodes.push(
         <div
           key={`quote-${i}`}
-          className={`my-4 px-4 py-3 border-l-4 ${isWarn ? 'border-cyber-yellow bg-cyber-yellow/5' : 'border-neon-blue bg-neon-blue/5'}`}
+          className={`my-4 px-4 py-3 border-l-4 ${isWarn ? 'border-amber-300 bg-amber-300/5' : 'border-neon-blue bg-neon-blue/5'}`}
         >
           <p
-            className={`font-code text-sm leading-relaxed ${isWarn ? 'text-cyber-yellow' : 'text-neon-blue/90'}`}
+            className={`font-code text-sm leading-relaxed ${isWarn ? 'text-amber-300' : 'text-neon-blue/90'}`}
             dangerouslySetInnerHTML={{ __html: inlineFormat(text) }}
           />
         </div>
@@ -240,6 +243,9 @@ function renderContent(raw: string): React.ReactNode[] {
 
 //  Modal ─
 const BlogModal = ({ post, onClose }: Props) => {
+  const l = useL()
+  const lang = useLang()
+
   useEffect(() => {
     document.body.style.overflow = post ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -282,17 +288,17 @@ const BlogModal = ({ post, onClose }: Props) => {
                   {post.category === 'CTF' && <Flag className="w-3 h-3" />}
                   {post.category}
                 </span>
-                {post.cveId   && <span className="font-code text-[11px] text-neon-red/70">{post.cveId}</span>}
-                {post.platform && <span className="font-code text-[11px] text-gray-600">{post.platform}</span>}
+                {post.cveId   && <span className="text-[11px] text-rose-400/70 tabular-nums">{post.cveId}</span>}
+                {post.platform && <span className="text-[11px] text-gray-500">{post.platform}</span>}
                 {post.difficulty && (
-                  <span className={`border px-2 py-0.5 font-code text-[10px] ${DIFFICULTY_COLORS[post.difficulty]}`}>
+                  <span className={`border px-2 py-0.5 text-[10px] ${DIFFICULTY_COLORS[post.difficulty]}`}>
                     {post.difficulty}
                   </span>
                 )}
               </div>
               <div className="flex items-center gap-3">
-                <span className="hidden md:flex items-center gap-1 font-code text-[11px] text-gray-700">
-                  <Clock className="w-3 h-3" />{post.readTime} min
+                <span className="hidden md:flex items-center gap-1 text-[11px] text-gray-500">
+                  <Clock className="w-3 h-3" />{post.readTime} {l({ fr: 'min de lecture', en: 'min read' })}
                 </span>
                 <button
                   onClick={onClose}
@@ -315,21 +321,21 @@ const BlogModal = ({ post, onClose }: Props) => {
 
                 {/* Title */}
                 <h1 className="text-2xl md:text-[1.75rem] font-bold text-white font-poppins mb-5 leading-tight">
-                  {post.title}
+                  {l(post.title)}
                 </h1>
 
                 {/* Meta */}
                 <div className="flex flex-wrap items-center gap-4 mb-6 pb-5 border-b border-gray-800">
-                  <span className="flex items-center gap-1.5 font-code text-xs text-gray-600">
-                    <Calendar className="w-3 h-3" />{formatDate(post.date)}
+                  <span className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <Calendar className="w-3 h-3" />{formatDate(post.date, lang)}
                   </span>
-                  <span className="flex items-center gap-1.5 font-code text-xs text-gray-600">
-                    <Clock className="w-3 h-3" />{post.readTime} min de lecture
+                  <span className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <Clock className="w-3 h-3" />{post.readTime} {l({ fr: 'min de lecture', en: 'min read' })}
                   </span>
                   {post.sourceUrl && (
                     <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer"
-                      className="flex items-center gap-1 font-code text-xs text-neon-blue hover:underline">
-                      <ExternalLink className="w-3 h-3" />Source officielle
+                      className="flex items-center gap-1 text-xs text-indigo-400 hover:underline">
+                      <ExternalLink className="w-3 h-3" />{l({ fr: 'Source officielle', en: 'Official source' })}
                     </a>
                   )}
                 </div>
@@ -337,7 +343,7 @@ const BlogModal = ({ post, onClose }: Props) => {
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-8">
                   {post.tags.map(tag => (
-                    <span key={tag} className="inline-flex items-center gap-1 px-2 py-0.5 border border-gray-800 font-code text-[11px] text-gray-600">
+                    <span key={tag} className="inline-flex items-center gap-1 px-2 py-0.5 border border-gray-800 text-[11px] text-gray-500">
                       <Tag className="w-2.5 h-2.5" />{tag}
                     </span>
                   ))}
@@ -348,13 +354,8 @@ const BlogModal = ({ post, onClose }: Props) => {
 
                 {/* Article body */}
                 <article className="space-y-0">
-                  {renderContent(post.content)}
+                  {renderContent(l(post.content))}
                 </article>
-
-                <div className="mt-14 pt-5 border-t border-gray-800 font-code text-xs text-gray-800 flex items-center gap-2">
-                  <span className="text-neon-green">$</span>
-                  <span>EOF — {post.title}</span>
-                </div>
               </div>
             </div>
           </motion.div>

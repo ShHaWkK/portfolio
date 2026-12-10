@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, ExternalLink, Lock } from 'lucide-react'
+import { useL } from '../i18n/useL'
+import type { L } from '../i18n/useL'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -8,9 +10,9 @@ interface ClientProject {
   id: string
   number: string
   client: string
-  subtitle: string
-  description: string
-  tags: string[]
+  subtitle: L
+  description: L
+  tags: L<string[]>
   images: string[]
   year: string
   href?: string
@@ -18,16 +20,19 @@ interface ClientProject {
   accent: string
 }
 
-// ── Data — 8 clients ─────────────────────────────────────────────────────────
+// ── Data ─────────────────────────────────────────────────────────
 
 const PROJECTS: ClientProject[] = [
   {
     id: 'givenchy',
     number: '01',
     client: 'Givenchy × Kenzo',
-    subtitle: 'Plateforme événementielle',
-    description: 'Plateforme événementielle sur mesure pour les équipes LVMH : authentification sécurisée, live streaming intégré, quiz interactif en temps réel et espace participants.',
-    tags: ['Événementiel', 'Live Streaming', 'Auth', 'Quiz'],
+    subtitle: { fr: 'Plateforme événementielle', en: 'Event platform' },
+    description: {
+      fr: 'Plateforme événementielle sur mesure pour les équipes LVMH : authentification sécurisée, live streaming intégré, quiz interactif en temps réel et espace participants.',
+      en: 'Bespoke event platform for LVMH teams: secure sign-in, built-in live streaming, real-time interactive quiz and a participant area.',
+    },
+    tags: { fr: ['Événementiel', 'Live Streaming', 'Auth', 'Quiz'], en: ['Events', 'Live streaming', 'Auth', 'Quiz'] },
     images: [
       '/images/showcase/givenchy/givenchy1.png',
       '/images/showcase/givenchy/givenchy2.png',
@@ -42,9 +47,12 @@ const PROJECTS: ClientProject[] = [
     id: 'oreal',
     number: '02',
     client: "L'Oréal",
-    subtitle: 'E-commerce beauté',
-    description: 'E-commerce beauté grand compte : vitrines multi-marques, catalogue produits, parcours achat optimisé, live shopping et espace client personnalisé.',
-    tags: ['E-commerce', 'Live Shopping', 'Catalogue', 'Paiement'],
+    subtitle: { fr: 'E-commerce beauté', en: 'Beauty e-commerce' },
+    description: {
+      fr: 'E-commerce beauté grand compte : vitrines multi-marques, catalogue produits, parcours achat optimisé, live shopping et espace client personnalisé.',
+      en: 'Enterprise beauty e-commerce: multi-brand storefronts, product catalogue, optimised checkout, live shopping and a personalised customer area.',
+    },
+    tags: { fr: ['E-commerce', 'Live Shopping', 'Catalogue', 'Paiement'], en: ['E-commerce', 'Live shopping', 'Catalogue', 'Payment'] },
     images: [
       '/images/showcase/oreal/accueil_oreal.png',
       '/images/showcase/oreal/catalog.png',
@@ -59,9 +67,12 @@ const PROJECTS: ClientProject[] = [
     id: 'rabanne',
     number: '03',
     client: 'Rabanne',
-    subtitle: 'Expérience de marque immersive',
-    description: 'Parcours immersif pour Rabanne : galeries média haute définition, mises en scène produits animées et storytelling interactif pour une expérience de marque distinctive.',
-    tags: ['Expérience', 'Galerie', 'Animation', 'Immersif'],
+    subtitle: { fr: 'Expérience de marque immersive', en: 'Immersive brand experience' },
+    description: {
+      fr: 'Parcours immersif pour Rabanne : galeries média haute définition, mises en scène produits animées et storytelling interactif pour une expérience de marque distinctive.',
+      en: 'Immersive journey for Rabanne: high-definition media galleries, animated product staging and interactive storytelling for a distinctive brand experience.',
+    },
+    tags: { fr: ['Expérience', 'Galerie', 'Animation', 'Immersif'], en: ['Experience', 'Gallery', 'Animation', 'Immersive'] },
     images: [
       '/images/showcase/rabanne/rabanne0.png',
       '/images/showcase/rabanne/rabanne1.png',
@@ -76,9 +87,12 @@ const PROJECTS: ClientProject[] = [
     id: 'hermes',
     number: '04',
     client: 'Hermès',
-    subtitle: 'Expérience digitale',
-    description: 'Interface digitale premium pour Hermès : parcours utilisateur épuré, quiz interactif et espace dédié aux équipes internes.',
-    tags: ['Luxury', 'Quiz', 'Expérience'],
+    subtitle: { fr: 'Expérience digitale', en: 'Digital experience' },
+    description: {
+      fr: 'Interface digitale premium pour Hermès : parcours utilisateur épuré, quiz interactif et espace dédié aux équipes internes.',
+      en: 'Premium digital interface for Hermès: clean user journey, interactive quiz and a dedicated area for internal teams.',
+    },
+    tags: { fr: ['Luxury', 'Quiz', 'Expérience'], en: ['Luxury', 'Quiz', 'Experience'] },
     images: [
       '/images/showcase/hermes/login.png',
       '/images/showcase/hermes/quizz.png',
@@ -91,9 +105,12 @@ const PROJECTS: ClientProject[] = [
     id: 'carolina',
     number: '05',
     client: 'Carolina Herrera',
-    subtitle: 'Plateforme événementielle',
-    description: 'Plateforme événementielle complète : authentification, espace live avec chat en temps réel, quiz interactif et gestion des participants.',
-    tags: ['Événementiel', 'Live', 'Chat', 'Quiz'],
+    subtitle: { fr: 'Plateforme événementielle', en: 'Event platform' },
+    description: {
+      fr: 'Plateforme événementielle complète : authentification, espace live avec chat en temps réel, quiz interactif et gestion des participants.',
+      en: 'Full event platform: authentication, live area with real-time chat, interactive quiz and participant management.',
+    },
+    tags: { fr: ['Événementiel', 'Live', 'Chat', 'Quiz'], en: ['Events', 'Live', 'Chat', 'Quiz'] },
     images: [
       '/images/showcase/carolina/accueil.png',
       '/images/showcase/carolina/login.png',
@@ -109,9 +126,12 @@ const PROJECTS: ClientProject[] = [
     id: 'caudalie',
     number: '06',
     client: 'Caudalie',
-    subtitle: 'Application iOS',
-    description: 'Application iOS native pour Caudalie : interface événementielle, live streaming intégré et chat temps réel pour les équipes et participants.',
-    tags: ['iOS', 'Live', 'Chat temps réel'],
+    subtitle: { fr: 'Application iOS', en: 'iOS app' },
+    description: {
+      fr: 'Application iOS native pour Caudalie : interface événementielle, live streaming intégré et chat temps réel pour les équipes et participants.',
+      en: 'Native iOS app for Caudalie: event interface, built-in live streaming and real-time chat for teams and participants.',
+    },
+    tags: { fr: ['iOS', 'Live', 'Chat temps réel'], en: ['iOS', 'Live', 'Real-time chat'] },
     images: [
       '/images/showcase/caudalie/accueil.png',
       '/images/showcase/caudalie/chat.png',
@@ -124,9 +144,12 @@ const PROJECTS: ClientProject[] = [
     id: 'issva',
     number: '07',
     client: 'ISSVA',
-    subtitle: 'Plateforme conférences',
-    description: 'Plateforme de conférences en direct : chat temps réel, sessions interactives, modules d\'accès sécurisés et espace d\'administration complet.',
-    tags: ['Conférences', 'Chat', 'Admin', 'Live'],
+    subtitle: { fr: 'Plateforme conférences', en: 'Conference platform' },
+    description: {
+      fr: 'Plateforme de conférences en direct : chat temps réel, sessions interactives, modules d\'accès sécurisés et espace d\'administration complet.',
+      en: 'Live conference platform: real-time chat, interactive sessions, secure access modules and a complete admin area.',
+    },
+    tags: { fr: ['Conférences', 'Chat', 'Admin', 'Live'], en: ['Conferences', 'Chat', 'Admin', 'Live'] },
     images: [
       '/images/showcase/issva/accueil.png',
       '/images/showcase/issva/live.png',
@@ -140,9 +163,12 @@ const PROJECTS: ClientProject[] = [
     id: 'atee',
     number: '08',
     client: 'ATEE',
-    subtitle: 'Congrès digitaux',
-    description: 'Application de congrès digitaux : accueil événementiel, gestion des replays et téléchargement de ressources PDF pour les participants.',
-    tags: ['Congrès', 'Replay', 'Documents'],
+    subtitle: { fr: 'Congrès digitaux', en: 'Digital congresses' },
+    description: {
+      fr: 'Application de congrès digitaux : accueil événementiel, gestion des replays et téléchargement de ressources PDF pour les participants.',
+      en: 'Digital congress app: event home page, replay management and PDF resource downloads for participants.',
+    },
+    tags: { fr: ['Congrès', 'Replay', 'Documents'], en: ['Congress', 'Replay', 'Documents'] },
     images: [
       '/images/showcase/atee/accueil.png',
       '/images/showcase/atee/replay.png',
@@ -155,9 +181,12 @@ const PROJECTS: ClientProject[] = [
     id: 'wallets',
     number: '09',
     client: 'Wallets',
-    subtitle: 'SaaS cartes de fidélité digitales',
-    description: 'SaaS de cartes de fidélité digitales compatibles Apple Wallet et Google Wallet, sans application mobile à installer : génération de carte par QR code, scanner intégré, dashboard multi-commerçant et statistiques en temps réel.',
-    tags: ['SaaS', 'Apple Wallet', 'Google Wallet', 'Multi-tenant'],
+    subtitle: { fr: 'SaaS cartes de fidélité digitales', en: 'Digital loyalty card SaaS' },
+    description: {
+      fr: 'SaaS de cartes de fidélité digitales compatibles Apple Wallet et Google Wallet, sans application mobile à installer : génération de carte par QR code, scanner intégré, dashboard multi-commerçant et statistiques en temps réel.',
+      en: 'Digital loyalty card SaaS for Apple Wallet and Google Wallet, with no app to install: QR-code card issuing, built-in scanner, multi-merchant dashboard and real-time statistics.',
+    },
+    tags: { fr: ['SaaS', 'Apple Wallet', 'Google Wallet', 'Multi-tenant'], en: ['SaaS', 'Apple Wallet', 'Google Wallet', 'Multi-tenant'] },
     images: [
       '/images/showcase/wallets/accueil.png',
       '/images/showcase/wallets/besoin.png',
@@ -172,9 +201,12 @@ const PROJECTS: ClientProject[] = [
     id: 'first-conseil',
     number: '10',
     client: 'First Conseil',
-    subtitle: 'Site vitrine ESN',
-    description: "Site vitrine pour First Conseil, ESN spécialisée en Assurance, Banque et Transformation digitale : présentation de l'entreprise, des métiers et expertises, offres d'emploi et candidature spontanée.",
-    tags: ['Site vitrine', 'ESN', 'Recrutement'],
+    subtitle: { fr: 'Site vitrine ESN', en: 'IT consultancy website' },
+    description: {
+      fr: "Site vitrine pour First Conseil, ESN spécialisée en Assurance, Banque et Transformation digitale : présentation de l'entreprise, des métiers et expertises, offres d'emploi et candidature spontanée.",
+      en: 'Corporate website for First Conseil, an IT consultancy specialised in insurance, banking and digital transformation: company presentation, business lines and expertise, job offers and open applications.',
+    },
+    tags: { fr: ['Site vitrine', 'ESN', 'Recrutement'], en: ['Corporate site', 'IT consulting', 'Recruitment'] },
     images: [],
     year: '2026',
     href: 'https://www.first-conseil.com',
@@ -184,9 +216,12 @@ const PROJECTS: ClientProject[] = [
     id: 'prada',
     number: '11',
     client: 'Prada',
-    subtitle: 'Plateforme galerie & upload',
-    description: 'Plateforme digitale pour les équipes Prada : galerie de visuels haute définition, espace d\'upload sécurisé et gestion de contenus pour les équipes internes et prestataires.',
-    tags: ['Galerie', 'Upload', 'Gestion de contenus', 'Luxe'],
+    subtitle: { fr: 'Plateforme galerie & upload', en: 'Gallery & upload platform' },
+    description: {
+      fr: 'Plateforme digitale pour les équipes Prada : galerie de visuels haute définition, espace d\'upload sécurisé et gestion de contenus pour les équipes internes et prestataires.',
+      en: 'Digital platform for Prada teams: high-definition visual gallery, secure upload area and content management for internal teams and contractors.',
+    },
+    tags: { fr: ['Galerie', 'Upload', 'Gestion de contenus', 'Luxe'], en: ['Gallery', 'Upload', 'Content management', 'Luxury'] },
     images: [
       '/images/showcase/prada/home.png',
       '/images/showcase/prada/gallery.png',
@@ -200,9 +235,12 @@ const PROJECTS: ClientProject[] = [
     id: 'valentino',
     number: '12',
     client: 'Valentino',
-    subtitle: 'Plateforme événementielle',
-    description: 'Billetterie événementielle type Ticketmaster pour les équipes Valentino : inscription, confirmation email, gestion du planning et espace participants. Architecture AWS production : WAF, reverse proxy, RDS PostgreSQL et déploiement haute disponibilité.',
-    tags: ['Billetterie', 'AWS', 'WAF', 'RDS', 'Événementiel', 'Luxe'],
+    subtitle: { fr: 'Plateforme événementielle', en: 'Event platform' },
+    description: {
+      fr: 'Billetterie événementielle type Ticketmaster pour les équipes Valentino : inscription, confirmation email, gestion du planning et espace participants. Architecture AWS production : WAF, reverse proxy, RDS PostgreSQL et déploiement haute disponibilité.',
+      en: 'Ticketmaster-style event ticketing for Valentino teams: registration, email confirmation, schedule management and participant area. Production AWS architecture: WAF, reverse proxy, RDS PostgreSQL and high-availability deployment.',
+    },
+    tags: { fr: ['Billetterie', 'AWS', 'WAF', 'RDS', 'Événementiel', 'Luxe'], en: ['Ticketing', 'AWS', 'WAF', 'RDS', 'Events', 'Luxury'] },
     images: [
       '/images/showcase/valentino/accueil.png',
       '/images/showcase/valentino/register.png',
@@ -218,9 +256,12 @@ const PROJECTS: ClientProject[] = [
     id: 'jpg',
     number: '13',
     client: 'Jean Paul Gaultier',
-    subtitle: 'Plateforme événementielle & live',
-    description: 'Plateforme événementielle sur mesure pour les équipes Jean Paul Gaultier : accueil responsive desktop et mobile, live streaming intégré avec chat temps réel et gestion des participants.',
-    tags: ['Événementiel', 'Live', 'Chat temps réel', 'Mobile', 'Luxe'],
+    subtitle: { fr: 'Plateforme événementielle & live', en: 'Event & live platform' },
+    description: {
+      fr: 'Plateforme événementielle sur mesure pour les équipes Jean Paul Gaultier : accueil responsive desktop et mobile, live streaming intégré avec chat temps réel et gestion des participants.',
+      en: 'Bespoke event platform for Jean Paul Gaultier teams: responsive desktop and mobile home, built-in live streaming with real-time chat and participant management.',
+    },
+    tags: { fr: ['Événementiel', 'Live', 'Chat temps réel', 'Mobile', 'Luxe'], en: ['Events', 'Live', 'Real-time chat', 'Mobile', 'Luxury'] },
     images: [
       '/images/showcase/jpg/home.png',
       '/images/showcase/jpg/home-mobile.png',
@@ -230,6 +271,133 @@ const PROJECTS: ClientProject[] = [
     year: '2025',
     confidential: true,
     accent: '#C8102E',
+  },
+  {
+    id: 'thermomix',
+    number: '14',
+    client: 'Thermomix',
+    subtitle: { fr: 'Plateforme de réservation événementielle', en: 'Event booking platform' },
+    description: {
+      fr: "Plateforme de réservation pour la Maison Thermomix (Vorwerk France) : masterclass de chefs, dîners et brunchs avec quotas par séance, liste d'attente, confirmation et rappels par email et SMS, billet QR code scanné à l'accueil, enregistrement sur place et exports Excel (tables, menus, allergies) pour les organisateurs.",
+      en: 'Booking platform for the Maison Thermomix (Vorwerk France): chef masterclasses, dinners and brunches with per-session quotas, waiting list, email and SMS confirmations and reminders, QR-code ticket scanned at the door, on-site check-in and Excel exports (tables, menus, allergies) for the organisers.',
+    },
+    tags: { fr: ['Réservation', 'QR code', 'SMS', 'Stripe', 'Next.js', 'PostgreSQL'], en: ['Booking', 'QR code', 'SMS', 'Stripe', 'Next.js', 'PostgreSQL'] },
+    images: [
+      '/images/showcase/thermomix/accueil.webp',
+      '/images/showcase/thermomix/reservation.webp',
+      '/images/showcase/thermomix/mobile.webp',
+      '/images/showcase/thermomix/dashboard.webp',
+      '/images/showcase/thermomix/back-office.webp',
+    ],
+    year: '2026',
+    accent: '#00A64F',
+  },
+  {
+    id: 'comundi',
+    number: '15',
+    client: 'Comundi Compétences',
+    subtitle: { fr: 'Plateforme live & replay', en: 'Live & replay platform' },
+    description: {
+      fr: 'Plateforme de diffusion en direct pour Comundi Compétences : player Amazon IVS et chat temps réel côte à côte, réactions rapides, modération (suppression et épinglage de messages), replay et administration des participants.',
+      en: 'Live streaming platform for Comundi Compétences: Amazon IVS player and real-time chat side by side, quick reactions, moderation (message deletion and pinning), replay and participant administration.',
+    },
+    tags: { fr: ['Live', 'Amazon IVS', 'Chat temps réel', 'Replay', 'Next.js'], en: ['Live', 'Amazon IVS', 'Real-time chat', 'Replay', 'Next.js'] },
+    images: [
+      '/images/showcase/comundi/accueil.webp',
+      '/images/showcase/comundi/live.webp',
+      '/images/showcase/comundi/connexion.webp',
+      '/images/showcase/comundi/admin.webp',
+    ],
+    year: '2026',
+    accent: '#E5004F',
+  },
+  {
+    id: 'hsbc',
+    number: '16',
+    client: 'HSBC',
+    subtitle: { fr: 'Plateforme de webcasts sécurisés', en: 'Secure webcast platform' },
+    description: {
+      fr: "Plateforme de webcasts pour des sessions internes : pages d'événement protégées, salle d'attente avec compte à rebours, dashboard opérateur (sessions, membres, statistiques) et tests de charge pour tenir les pics de connexion.",
+      en: 'Webcast platform for internal sessions: protected event pages, waiting room with countdown, operator dashboard (sessions, members, statistics) and load testing to handle connection peaks.',
+    },
+    tags: { fr: ['Webcast', 'Live', 'Sécurité', 'Tests de charge', 'Next.js'], en: ['Webcast', 'Live', 'Security', 'Load testing', 'Next.js'] },
+    images: [
+      '/images/showcase/hsbc/salle-attente.webp',
+      '/images/showcase/hsbc/dashboard.webp',
+      '/images/showcase/hsbc/acces.webp',
+    ],
+    year: '2026',
+    confidential: true,
+    accent: '#DB0011',
+  },
+  {
+    id: 'bsrq-platform',
+    number: '17',
+    client: 'BSRQ Media',
+    subtitle: { fr: 'Plateforme de streaming white-label', en: 'White-label streaming platform' },
+    description: {
+      fr: "Plateforme de streaming live en marque blanche utilisée pour les événements clients : API FastAPI, dashboard opérateur Next.js, pages player embarquables, deux chaînes de diffusion (CDN et AWS IVS), URLs signées et jetons de session à usage unique contre la réutilisation des flux.",
+      en: 'White-label live streaming platform used for client events: FastAPI backend, Next.js operator dashboard, embeddable player pages, two delivery pipelines (CDN and AWS IVS), signed URLs and single-use session tokens to prevent stream re-use.',
+    },
+    tags: { fr: ['Streaming', 'White-label', 'FastAPI', 'AWS IVS', 'CDN'], en: ['Streaming', 'White-label', 'FastAPI', 'AWS IVS', 'CDN'] },
+    images: [
+      '/images/showcase/bsrq-platform/evenements.webp',
+      '/images/showcase/bsrq-platform/recap.webp',
+      '/images/showcase/bsrq-platform/configuration.webp',
+    ],
+    year: '2026',
+    accent: '#5E8EFF',
+  },
+  {
+    id: 'liveclipper',
+    number: '18',
+    client: 'BSRQ Media',
+    subtitle: { fr: 'LiveClipper — clipping en direct', en: 'LiveClipper — live clipping' },
+    description: {
+      fr: "Outil de découpe de clips pendant un live : ingestion d'un flux HLS, mémoire tampon, timeline d'édition au clavier et export des extraits, pour publier les temps forts sans attendre la fin de la diffusion.",
+      en: 'Tool for cutting clips during a live broadcast: HLS stream ingest, rolling buffer, keyboard-driven editing timeline and clip export, to publish highlights without waiting for the broadcast to end.',
+    },
+    tags: { fr: ['HLS', 'Vidéo', 'Python', 'React'], en: ['HLS', 'Video', 'Python', 'React'] },
+    images: [
+      '/images/showcase/liveclipper/clipping.webp',
+      '/images/showcase/liveclipper/supervision.webp',
+    ],
+    year: '2026',
+    accent: '#14B8A6',
+  },
+  {
+    id: 'dpgplay',
+    number: '19',
+    client: "L'Oréal — DPGPlay",
+    subtitle: { fr: 'Plateforme de contenus de marque', en: 'Branded content platform' },
+    description: {
+      fr: "Maquette fonctionnelle d'une plateforme de contenus pour les Produits Grand Public L'Oréal : profils, onboarding de préférences, recommandations personnalisées, rangées éditoriales, recherche et liste personnelle.",
+      en: 'Working prototype of a content platform for L\'Oréal Consumer Products: profiles, preference onboarding, personalised recommendations, editorial rows, search and a personal watch list.',
+    },
+    tags: { fr: ['Streaming', 'Maquette', 'Next.js', 'TypeScript'], en: ['Streaming', 'Prototype', 'Next.js', 'TypeScript'] },
+    images: [
+      '/images/showcase/dpgplay/accueil.webp',
+      '/images/showcase/dpgplay/onboarding.webp',
+      '/images/showcase/dpgplay/mobile.webp',
+      '/images/showcase/dpgplay/catalogue.webp',
+    ],
+    year: '2026',
+    accent: '#E8002D',
+  },
+  {
+    id: 'netcontrol',
+    number: '20',
+    client: 'NetControl',
+    subtitle: { fr: 'Outil interne', en: 'Internal tool' },
+    description: {
+      fr: 'Outil interne réalisé avec BSRQ Media.',
+      en: 'Internal tool built with BSRQ Media.',
+    },
+    tags: { fr: ['Outil interne'], en: ['Internal tool'] },
+    images: [],
+    year: '2026',
+    confidential: true,
+    accent: '#22C55E',
   },
 ]
 
@@ -244,6 +412,7 @@ const Lightbox = ({
   startIndex: number
   onClose: () => void
 }) => {
+  const l = useL()
   const [idx, setIdx] = useState(startIndex)
   const images = project.images
 
@@ -274,11 +443,11 @@ const Lightbox = ({
         <span className="font-code text-xs text-gray-500">
           <span style={{ color: project.accent }}>{project.client}</span>
           <span className="mx-2 opacity-30">/</span>
-          {String(idx + 1).padStart(2, '0')} sur {String(images.length).padStart(2, '0')}
+          {String(idx + 1).padStart(2, '0')} {l({ fr: 'sur', en: 'of' })} {String(images.length).padStart(2, '0')}
         </span>
         <button
           type="button"
-          aria-label="Fermer"
+          aria-label={l({ fr: 'Fermer', en: 'Close' })}
           onClick={onClose}
           className="w-9 h-9 flex items-center justify-center border border-white/10 text-gray-400 hover:text-white hover:border-white/30 transition-all"
         >
@@ -289,7 +458,7 @@ const Lightbox = ({
       {/* Prev */}
       <button
         type="button"
-        aria-label="Précédent"
+        aria-label={l({ fr: 'Précédent', en: 'Previous' })}
         onClick={e => { e.stopPropagation(); setIdx(i => (i - 1 + images.length) % images.length) }}
         className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center border border-white/10 text-gray-300 hover:text-white hover:border-white/30 transition-all"
       >
@@ -299,7 +468,7 @@ const Lightbox = ({
       {/* Next */}
       <button
         type="button"
-        aria-label="Suivant"
+        aria-label={l({ fr: 'Suivant', en: 'Next' })}
         onClick={e => { e.stopPropagation(); setIdx(i => (i + 1) % images.length) }}
         className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center border border-white/10 text-gray-300 hover:text-white hover:border-white/30 transition-all"
       >
@@ -311,6 +480,7 @@ const Lightbox = ({
         <motion.img
           key={idx}
           src={images[idx]}
+          alt={`${project.client} — ${l({ fr: 'capture', en: 'screenshot' })} ${idx + 1}`}
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.97 }}
@@ -347,7 +517,9 @@ const Lightbox = ({
 
 // ── Image grid — shows ALL images, no carousel ────────────────────────────────
 
-const NoScreenshotCard = ({ project }: { project: ClientProject }) => (
+const NoScreenshotCard = ({ project }: { project: ClientProject }) => {
+  const l = useL()
+  return (
   <a
     href={project.href}
     target="_blank"
@@ -355,11 +527,12 @@ const NoScreenshotCard = ({ project }: { project: ClientProject }) => (
     className="flex items-center justify-center gap-3 py-20 border-y border-white/[0.06] hover:bg-white/[0.02] transition-colors group"
   >
     <span className="font-code text-sm" style={{ color: project.accent }}>
-      Voir {project.client} en ligne
+      {l({ fr: `Voir ${project.client} en ligne`, en: `View ${project.client} online` })}
     </span>
     <ExternalLink className="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity" style={{ color: project.accent }} />
   </a>
-)
+  )
+}
 
 const ImageGrid = ({
   project,
@@ -368,10 +541,11 @@ const ImageGrid = ({
   project: ClientProject
   onOpen: (i: number) => void
 }) => {
+  const l = useL()
   const imgs = project.images
   const n = imgs.length
 
-  if (n === 0) return <NoScreenshotCard project={project} />
+  if (n === 0) return project.href ? <NoScreenshotCard project={project} /> : null
 
   const imgCell = (src: string, i: number, extraClass = '') => (
     <div
@@ -381,7 +555,7 @@ const ImageGrid = ({
     >
       <img
         src={src}
-        alt={`${project.client} — capture ${i + 1}`}
+        alt={`${project.client} — ${l({ fr: 'capture', en: 'screenshot' })} ${i + 1}`}
         className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
         onError={e => { e.currentTarget.src = '/images/showcase/placeholder.svg' }}
       />
@@ -452,6 +626,7 @@ const ImageGrid = ({
 // ── Project row ───────────────────────────────────────────────────────────────
 
 const ProjectRow = ({ project }: { project: ClientProject; index?: number }) => {
+  const l = useL()
   const [lightbox, setLightbox] = useState<number | null>(null)
 
   return (
@@ -493,7 +668,7 @@ const ProjectRow = ({ project }: { project: ClientProject; index?: number }) => 
                 {project.client}
               </h3>
               <p className="font-code text-xs text-gray-500 tracking-widest uppercase">
-                {project.subtitle}
+                {l(project.subtitle)}
               </p>
             </div>
           </div>
@@ -520,10 +695,10 @@ const ProjectRow = ({ project }: { project: ClientProject; index?: number }) => 
           {/* Description + tags */}
           <div className="flex-1 min-w-0">
             <p className="text-gray-400 text-sm leading-relaxed max-w-2xl mb-4">
-              {project.description}
+              {l(project.description)}
             </p>
             <div className="flex flex-wrap gap-2">
-              {project.tags.map(tag => (
+              {l(project.tags).map(tag => (
                 <span
                   key={tag}
                   className="font-code text-[9px] uppercase tracking-widest px-2.5 py-1 border"
@@ -549,11 +724,13 @@ const ProjectRow = ({ project }: { project: ClientProject; index?: number }) => 
                 className="inline-flex items-center gap-2 font-code text-sm hover:opacity-70 transition-opacity"
                 style={{ color: project.accent }}
               >
-                Voir le site <ExternalLink className="w-3.5 h-3.5" />
+                {l({ fr: 'Voir le site', en: 'Visit site' })} <ExternalLink className="w-3.5 h-3.5" />
               </a>
             ) : (
               <span className="inline-flex items-center gap-1.5 font-code text-xs text-gray-700">
-                {project.confidential ? <><Lock className="w-3 h-3" /> Sous NDA</> : 'Sur demande'}
+                {project.confidential
+                  ? <><Lock className="w-3 h-3" /> {l({ fr: 'Sous NDA', en: 'Under NDA' })}</>
+                  : l({ fr: 'Sur demande', en: 'On request' })}
               </span>
             )}
           </div>
@@ -580,6 +757,9 @@ const TICKER_CLIENTS: { name: string; accent: string; logo?: string; darkLogo?: 
   { name: 'Prada',            accent: '#C8B89A', logo: '/images/logos/prada.svg' },
   { name: 'Valentino',        accent: '#B5121B', logo: '/images/logos/valentino.svg' },
   { name: 'Jean Paul Gaultier', accent: '#C8102E', logo: '/images/showcase/jpg/logo.png', darkLogo: true },
+  { name: 'Thermomix',        accent: '#00A64F' },
+  { name: 'Comundi',          accent: '#E5004F' },
+  { name: 'HSBC',             accent: '#DB0011' },
 ]
 
 const ClientTicker = () => {
@@ -624,7 +804,9 @@ const ClientTicker = () => {
 
 // ── Section ───────────────────────────────────────────────────────────────────
 
-const Showcase = () => (
+const Showcase = () => {
+  const l = useL()
+  return (
   <section id="showcase" className="bg-[#07090D]">
 
     {/* Section header */}
@@ -636,22 +818,25 @@ const Showcase = () => (
       className="px-6 md:px-12 pt-20 pb-12 border-b border-white/[0.06] flex items-end justify-between gap-8"
     >
       <div>
-        <p className="font-code text-[11px] text-neon-blue tracking-[0.2em] uppercase mb-4">
-          ~/showcase
+        <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-4 font-medium">
+          {l({ fr: 'Réalisations clients', en: 'Client work' })}
         </p>
         <h2
           className="font-black text-white leading-none tracking-tight"
           style={{ fontSize: 'clamp(42px, 7vw, 88px)' }}
         >
-          Réalisations
+          {l({ fr: 'Réalisations', en: 'Selected work' })}
         </h2>
         <p className="text-gray-500 mt-4 text-sm max-w-lg leading-relaxed">
-          Plateformes web sur mesure pour les plus grandes maisons de luxe et entreprises françaises. Chaque projet conçu et développé via{' '}
+          {l({
+            fr: 'Plateformes web sur mesure pour les plus grandes maisons de luxe et entreprises françaises. Chaque projet conçu et développé via',
+            en: 'Bespoke web platforms for leading luxury houses and French companies. Every project designed and built through',
+          })}{' '}
           <a
             href="https://ajmtech.fr"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-neon-purple hover:text-neon-purple/70 transition-colors"
+            className="text-indigo-300 hover:text-indigo-200 transition-colors"
           >
             ajmtech.fr
           </a>
@@ -660,9 +845,9 @@ const Showcase = () => (
       </div>
 
       <div className="hidden md:flex flex-col items-end gap-1 shrink-0">
-        <span className="font-code text-[11px] text-gray-600">{PROJECTS.length} clients</span>
+        <span className="font-code text-[11px] text-gray-600">{PROJECTS.length} {l({ fr: 'clients', en: 'clients' })}</span>
         <span className="font-code text-[11px] text-gray-700">
-          {PROJECTS.reduce((acc, p) => acc + p.images.length, 0)} captures
+          {PROJECTS.reduce((acc, p) => acc + p.images.length, 0)} {l({ fr: 'captures', en: 'screenshots' })}
         </span>
       </div>
     </motion.div>
@@ -683,14 +868,15 @@ const Showcase = () => (
         href="https://ajmtech.fr"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 font-code text-xs text-neon-purple hover:opacity-70 transition-opacity"
+        className="inline-flex items-center gap-2 font-code text-xs text-indigo-300 hover:opacity-70 transition-opacity"
       >
-        Voir toutes les réalisations sur ajmtech.fr
+        {l({ fr: 'Voir toutes les réalisations sur ajmtech.fr', en: 'See all projects on ajmtech.fr' })}
         <ExternalLink className="w-3 h-3" />
       </a>
-      <span className="font-code text-[10px] text-gray-700">{PROJECTS.length} projets clients</span>
+      <span className="font-code text-[10px] text-gray-700">{PROJECTS.length} {l({ fr: 'projets clients', en: 'client projects' })}</span>
     </div>
   </section>
-)
+  )
+}
 
 export default Showcase

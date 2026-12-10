@@ -7,13 +7,15 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "postbuild": "echo postbuild step removed",
-    "vercel-build": "tsc -b && vite build",
+    "vercel-build": "node scripts/fetch-certfr.mjs && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "docker:build": "docker build -t portfolio-alexandre .",
     "docker:run": "docker run -p 8080:80 portfolio-alexandre",
     "docker:compose": "docker-compose up -d",
-    "docker:stop": "docker-compose down"
+    "docker:stop": "docker-compose down",
+    "certfr": "node scripts/fetch-certfr.mjs",
+    "prebuild": "node scripts/fetch-certfr.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.0.0",
