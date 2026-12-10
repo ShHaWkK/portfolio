@@ -16,10 +16,10 @@ import Projects         from './components/Projects'
 import Blog           from './components/Blog'
 import Certifications from './components/Certifications'
 import Publications   from './components/Publications'
-import Technologies   from './components/Technologies'
 import Contact        from './components/Contact'
 import Footer         from './components/Footer'
 import WebPage        from './pages/WebPage'
+import RealisationsPage from './pages/RealisationsPage'
 
 function PortfolioPage() {
   useEffect(() => {
@@ -43,7 +43,6 @@ function PortfolioPage() {
           <Projects />
           <Blog />
           <Certifications />
-          <Technologies />
           <Publications />
           <Contact />
         </main>
@@ -60,6 +59,8 @@ function App() {
         <Routes>
           <Route path="/"    element={<PortfolioPage />} />
           <Route path="/web" element={<WebPage />} />
+          <Route path="/realisations" element={<RealisationsPage />} />
+          <Route path="/projects" element={<RealisationsPage />} />
         </Routes>
       </BrowserRouter>
     </LanguageProvider>

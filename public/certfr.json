@@ -1,0 +1,152 @@
+{
+  "source": "CERT-FR (ANSSI)",
+  "updatedAt": "2026-12-10T13:12:43.091Z",
+  "alertes": [
+    {
+      "kind": "alerte",
+      "ref": "CERTFR-2026-ALE-020",
+      "title": "Vulnérabilité dans Microsoft .NET",
+      "updated": false,
+      "summary": "Le 8 décembre 2026, Microsoft a publié un avis de sécurité concernant la vulnérabilité CVE-2026-142748, surnommée NemesIIS. Celle-ci permet à un attaquant non authentifié d'exécuter du code arbitraire à distance sur un serveur Windows exécutant ASP.NET.…",
+      "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "alerte",
+      "ref": "CERTFR-2026-ALE-019",
+      "title": "Vulnérabilité dans Microsoft Exchange Server Subscription Edition RTM",
+      "updated": false,
+      "summary": "Le 06 décembre 2026, Microsoft a publié un avis de sécurité concernant la vulnérabilité CVE-2026-145693 affectant Exchange Server Subscription Edition RTM. Elle permet à un attaquant non authentifié de provoquer une injection de code indirecte à distance…",
+      "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/",
+      "date": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "kind": "alerte",
+      "ref": "CERTFR-2026-ALE-018",
+      "title": "Multiples vulnérabilités dans Mitel MiCollab et MiVoice Business Solution Virtual Instance",
+      "updated": false,
+      "summary": "[Mise à jour du 03 décembre 2026] Le 02 décembre 2026, Mitel a publié un avis de sécurité concernant un risque critique. L'éditeur indique que des nouvelles vulnérabilités, sans identifiants CVE, affectant MiCollab et MiVoice Business Solution Virtual…",
+      "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+      "date": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "kind": "alerte",
+      "ref": "CERTFR-2026-ALE-016",
+      "title": "Vulnérabilité dans Oracle Java SE",
+      "updated": false,
+      "summary": "Le 17 novembre 2026, Oracle a publié un avis de sécurité concernant la vulnérabilité CVE-2026-114938, surnommée *java4shell*, qui affecte le décodeur Base64 de OpenJDK sur les processeurs x86-64 supportant AVX-512 VBMI. Celle-ci permet à un attaquant de…",
+      "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-016/",
+      "date": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "kind": "alerte",
+      "ref": "CERTFR-2026-ALE-017",
+      "title": "Multiples vulnérabilités dans F5 NGINX",
+      "updated": false,
+      "summary": "Le 18 novembre 2026, F5 a publié deux avis de sécurité concernant les vulnérabilités CVE-2026-123633 et CVE-2026-123007. Celles-ci affectent NGINX Open Source et NGINX Plus permettent à un attaquant non authentifié d'exécuter du code à distance, en…",
+      "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017/",
+      "date": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "kind": "alerte",
+      "ref": "CERTFR-2026-ALE-015",
+      "title": "Vulnérabilité dans OpenSSH",
+      "updated": true,
+      "summary": "[Mise à jour du 6 novembre 2026] Cette vulnérabilité porte l'identifiant CVE-2026-123158. Alpine a publié un bulletin de sécurité (cf. section Documentation) concernant cette vulnérabilité. Le CERT-FR précise que toute installation de correctif ou…",
+      "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015/",
+      "date": "2026-11-05T00:00:00.000Z"
+    }
+  ],
+  "avis": [
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1692",
+      "title": "Multiples vulnérabilités dans Google Pixel",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans Google Pixel. Elles permettent à un attaquant de provoquer une élévation de privilèges.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1692/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1693",
+      "title": "Multiples vulnérabilités dans les produits Mozilla",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans les produits Mozilla. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1693/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1694",
+      "title": "Multiples vulnérabilités dans les produits Mattermost",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans les produits Mattermost. Elles permettent à un attaquant de provoquer une atteinte à la confidentialité des données et un problème de sécurité non spécifié par l'éditeur.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1694/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1695",
+      "title": "Multiples vulnérabilités dans GitLab",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans GitLab. Certaines d'entre elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et une injection de code indirecte à distance (XSS).",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1695/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1696",
+      "title": "Multiples vulnérabilités dans Google Chrome",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans Google Chrome. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié par l'éditeur.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1696/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1697",
+      "title": "Multiples vulnérabilités dans Microsoft Edge",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans Microsoft Edge. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié par l'éditeur.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1697/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1698",
+      "title": "Multiples vulnérabilités dans Microsoft Office",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans Microsoft Office. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privilèges et une atteinte à la confidentialité des données.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1698/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1699",
+      "title": "Multiples vulnérabilités dans Microsoft .Net",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans Microsoft .Net. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1699/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1700",
+      "title": "Multiples vulnérabilités dans Microsoft Windows",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans Microsoft Windows. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1700/",
+      "date": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "kind": "avis",
+      "ref": "CERTFR-2026-AVI-1701",
+      "title": "Multiples vulnérabilités dans Microsoft Azure",
+      "updated": false,
+      "summary": "De multiples vulnérabilités ont été découvertes dans Microsoft Azure. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
+      "link": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1701/",
+      "date": "2026-12-09T00:00:00.000Z"
+    }
+  ]
+}

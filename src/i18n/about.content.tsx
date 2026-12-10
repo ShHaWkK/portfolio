@@ -36,7 +36,7 @@ export default {
     badge: "PROFILE",
     catProfile: "$ cat profile.txt",
     description: {
-      paragraph1: "I'm Alexandre Uzan, cybersecurity engineer and fullstack developer with 3 years of professional experience. Specialized in <strong>offensive security</strong>, penetration testing, and building complex web applications.",
+      paragraph1: "I'm Alexandre Uzan, cybersecurity engineer and fullstack developer with 4 years of professional experience. Specialized in <strong>offensive security</strong>, penetration testing, and building complex web applications.",
       paragraph2: "Top 5% on pwn.college, I continuously sharpen my skills in vulnerability exploitation, binary analysis, and advanced attack techniques — from kernel exploitation to web security.",
       paragraph3: "My projects on GitHub (ShHaWkK) reflect my focus on security tooling and automation. Freelance developer via <strong>ajmtech.fr</strong> — delivering platforms for Givenchy, L'Oréal, Hermès and more."
     },

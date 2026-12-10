@@ -5,7 +5,7 @@ export default {
     title: "Ingénieur Cybersécurité & Développeur Fullstack",
     quote: '$ echo "La sécurité n\'est pas un produit, mais un processus"',
     badge: "INGÉNIEUR CYBERSÉCURITÉ",
-    description: "Ingénieur cybersécurité et développeur fullstack avec 3 ans d'expérience. Spécialisé en sécurité offensive, pentesting et conception d'applications web complexes pour grandes entreprises.",
+    description: "Ingénieur cybersécurité et développeur fullstack avec 4 ans d'expérience. Spécialisé en sécurité offensive, pentesting et conception d'applications web complexes pour grandes entreprises.",
     cta: {
       primary: "Voir mes projets",
       secondary: "Me contacter"
@@ -31,7 +31,7 @@ export default {
     title: "Cybersecurity Engineer & Fullstack Developer",
     quote: '$ echo "Security is not a product, but a process"',
     badge: "CYBERSECURITY ENGINEER",
-    description: "Cybersecurity engineer and fullstack developer with 3 years of experience. Specialized in offensive security, pentesting and building complex web applications for major brands.",
+    description: "Cybersecurity engineer and fullstack developer with 4 years of experience. Specialized in offensive security, pentesting and building complex web applications for major brands.",
     cta: {
       primary: "View my projects",
       secondary: "Contact me"

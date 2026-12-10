@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Github, ExternalLink, Shield, Globe, Wrench, Star, GitFork } from 'lucide-react'
+import { useL } from '../i18n/useL'
+import type { L as Txt } from '../i18n/useL'
 
 //  Types ─
 type Cat    = 'Security' | 'Web' | 'Tools'
@@ -10,7 +12,7 @@ interface Project {
   id: string
   title: string
   repo?: string        // "ShHaWkK/HoneyCred"
-  description: string
+  description: Txt
   category: Cat
   stack: Array<{ name: string; color: string }>
   github?: string
@@ -63,8 +65,10 @@ const PROJECTS: Project[] = [
     id: 'aegislegacy',
     title: 'AegisLegacy',
     repo: 'ShHaWkK/AegisLegacy',
-    description:
-      'Plateforme de sécurité runtime pour code legacy Perl/Python : moteur de règles YAML, API FastAPI + SQLite, CLI Typer, et agent Perl autonome, score de risque explicable, pas de boîte noire.',
+    description: {
+      fr: 'Plateforme de sécurité runtime pour code legacy Perl/Python : moteur de règles YAML, API FastAPI + SQLite, CLI Typer, et agent Perl autonome, score de risque explicable, pas de boîte noire.',
+      en: 'Runtime security platform for legacy Perl/Python code: YAML rule engine, FastAPI + SQLite API, Typer CLI and a standalone Perl agent, with an explainable risk score, no black box.',
+    },
     category: 'Security',
     stack: [
       { name: 'Python',  color: L.Python },
@@ -81,8 +85,10 @@ const PROJECTS: Project[] = [
     id: 'honeyssh',
     title: 'HoneySSH',
     repo: 'ShHaWkK/HoneySSH',
-    description:
-      'Honeypot SSH avancé pour capturer les credentials et analyser les TTPs des attaquants : session replay, export d\'IoC, logs structurés.',
+    description: {
+      fr: 'Honeypot SSH avancé pour capturer les credentials et analyser les TTPs des attaquants : session replay, export d\'IoC, logs structurés.',
+      en: 'Advanced SSH honeypot that captures credentials and analyses attacker TTPs: session replay, IoC export, structured logs.',
+    },
     category: 'Security',
     stack: [
       { name: 'Python',  color: L.Python },
@@ -98,8 +104,10 @@ const PROJECTS: Project[] = [
     id: 'honeyftp',
     title: 'HoneyFTP',
     repo: 'ShHaWkK/HoneyFTP',
-    description:
-      'Piège FTP pour capturer les tentatives de connexion et analyser les patterns d\'attaque : brute-force, exfiltration, credentiels.',
+    description: {
+      fr: 'Piège FTP pour capturer les tentatives de connexion et analyser les patterns d\'attaque : brute-force, exfiltration, credentiels.',
+      en: 'FTP trap that captures login attempts and analyses attack patterns: brute force, exfiltration, credentials.',
+    },
     category: 'Security',
     stack: [
       { name: 'Python', color: L.Python },
@@ -113,8 +121,10 @@ const PROJECTS: Project[] = [
     id: 'honeyhttp',
     title: 'HoneyHTTP',
     repo: 'ShHaWkK/HoneyHTTP',
-    description:
-      'Honeypot HTTP pour détecter scans automatisés, injections SQL/XSS et bots malveillants avec fingerprinting des attaquants.',
+    description: {
+      fr: 'Honeypot HTTP pour détecter scans automatisés, injections SQL/XSS et bots malveillants avec fingerprinting des attaquants.',
+      en: 'HTTP honeypot that detects automated scans, SQL/XSS injections and malicious bots, with attacker fingerprinting.',
+    },
     category: 'Security',
     stack: [
       { name: 'JavaScript', color: L.JavaScript },
@@ -128,8 +138,10 @@ const PROJECTS: Project[] = [
     id: 'honeyrdp',
     title: 'HoneyRDP',
     repo: 'ShHaWkK/HoneyRDP',
-    description:
-      'Piège RDP simulant un bureau Windows pour capturer les tentatives de connexion à distance et analyser les outils d\'attaque.',
+    description: {
+      fr: 'Piège RDP simulant un bureau Windows pour capturer les tentatives de connexion à distance et analyser les outils d\'attaque.',
+      en: 'RDP trap simulating a Windows desktop to capture remote login attempts and analyse attack tooling.',
+    },
     category: 'Security',
     stack: [
       { name: 'PowerShell', color: L.PowerShell },
@@ -143,8 +155,10 @@ const PROJECTS: Project[] = [
     id: 'portfolio',
     title: 'Portfolio',
     repo: 'ShHaWkK/portfolio',
-    description:
-      'Ce portfolio — blog CVE/CTF, animations Framer Motion, i18n FR/EN, design terminal/cyber.',
+    description: {
+      fr: 'Ce portfolio — blog CVE/CTF, animations Framer Motion, i18n FR/EN, design sombre et sobre.',
+      en: 'This portfolio: CVE/CTF blog, Framer Motion animations, FR/EN i18n, dark and understated design.',
+    },
     category: 'Web',
     stack: [
       { name: 'React',      color: L.React },
@@ -163,8 +177,10 @@ const PROJECTS: Project[] = [
   {
     id: 'ajmtech',
     title: 'ajmtech.fr',
-    description:
-      'Agence freelance — plateformes événementielles et e-commerce pour Givenchy, L\'Oréal, Kenzo, Rabanne.',
+    description: {
+      fr: 'Agence freelance — plateformes événementielles et e-commerce pour Givenchy, L\'Oréal, Kenzo, Rabanne.',
+      en: 'Freelance studio: event and e-commerce platforms for Givenchy, L\'Oréal, Kenzo, Rabanne.',
+    },
     category: 'Web',
     stack: [
       { name: 'Next.js',    color: L.NextJs },
@@ -178,8 +194,10 @@ const PROJECTS: Project[] = [
   {
     id: 'ctf-toolkit',
     title: 'CTF Toolkit',
-    description:
-      'Scripts Python pour CTF : exploitation web, reverse, crypto classique, pwn et OSINT. Automatise les étapes récurrentes.',
+    description: {
+      fr: 'Scripts Python pour CTF : exploitation web, reverse, crypto classique, pwn et OSINT. Automatise les étapes récurrentes.',
+      en: 'Python scripts for CTFs: web exploitation, reverse engineering, classical crypto, pwn and OSINT. Automates the recurring steps.',
+    },
     category: 'Tools',
     stack: [
       { name: 'Python',   color: L.Python },
@@ -192,8 +210,10 @@ const PROJECTS: Project[] = [
   {
     id: 'malware-analyzer',
     title: 'Malware Analyzer',
-    description:
-      'Sandbox d\'analyse dynamique : logging syscalls, détection comportementale, extraction automatique d\'IoC avec YARA.',
+    description: {
+      fr: 'Sandbox d\'analyse dynamique : logging syscalls, détection comportementale, extraction automatique d\'IoC avec YARA.',
+      en: 'Dynamic analysis sandbox: syscall logging, behavioural detection, automatic IoC extraction with YARA.',
+    },
     category: 'Security',
     stack: [
       { name: 'Python',     color: L.Python },
@@ -207,8 +227,10 @@ const PROJECTS: Project[] = [
   {
     id: 'pwn-college',
     title: 'PWN College Notes',
-    description:
-      'Write-ups pwn.college : kernel exploitation, ROP chains, heap feng-shui, shellcoding. Actuellement top 5% de la plateforme.',
+    description: {
+      fr: 'Write-ups pwn.college : kernel exploitation, ROP chains, heap feng-shui, shellcoding. Actuellement top 5% de la plateforme.',
+      en: 'pwn.college write-ups: kernel exploitation, ROP chains, heap feng shui, shellcoding. Currently in the platform\'s top 5%.',
+    },
     category: 'Security',
     stack: [
       { name: 'Python',   color: L.Python },
@@ -224,8 +246,10 @@ const PROJECTS: Project[] = [
     id: 'ld-preload',
     title: 'LD_PRELOAD Malware',
     repo: 'ShHaWkK/LD_PRELOAD_malware',
-    description:
-      'Malware pédagogique Linux : interception syscalls via LD_PRELOAD, capture de credentials SSH, dissimulation de connexions réseau et C2 chiffré SSL/TLS.',
+    description: {
+      fr: 'Malware pédagogique Linux : interception syscalls via LD_PRELOAD, capture de credentials SSH, dissimulation de connexions réseau et C2 chiffré SSL/TLS.',
+      en: 'Educational Linux malware: syscall interception via LD_PRELOAD, SSH credential capture, hidden network connections and an SSL/TLS-encrypted C2.',
+    },
     category: 'Security',
     stack: [
       { name: 'C',      color: L.C },
@@ -240,8 +264,10 @@ const PROJECTS: Project[] = [
     id: 'usblok',
     title: 'USBlok',
     repo: 'ShHaWkK/USBlok',
-    description:
-      'Protection Linux contre les attaques USB (badUSB, RubberDucky, PoisonTap) : désactivation automatique des drivers, liste blanche et fenêtre d\'activation de 10 secondes.',
+    description: {
+      fr: 'Protection Linux contre les attaques USB (badUSB, RubberDucky, PoisonTap) : désactivation automatique des drivers, liste blanche et fenêtre d\'activation de 10 secondes.',
+      en: 'Linux protection against USB attacks (BadUSB, Rubber Ducky, PoisonTap): drivers disabled automatically, allow list and a 10-second activation window.',
+    },
     category: 'Security',
     stack: [
       { name: 'Shell',  color: L.Shell },
@@ -255,8 +281,10 @@ const PROJECTS: Project[] = [
     id: 'wifi-scanner',
     title: 'Wifi Scanner',
     repo: 'ShHaWkK/Wifi_Scanner',
-    description:
-      'Outil d\'audit WiFi : scan SSID/BSSID, capture de paquets, détection WPA2/WPA3, identification de réseaux rogue, déauth detection et rapports HTML/PDF.',
+    description: {
+      fr: 'Outil d\'audit WiFi : scan SSID/BSSID, capture de paquets, détection WPA2/WPA3, identification de réseaux rogue, déauth detection et rapports HTML/PDF.',
+      en: 'WiFi audit tool: SSID/BSSID scan, packet capture, WPA2/WPA3 detection, rogue network identification, deauth detection and HTML/PDF reports.',
+    },
     category: 'Security',
     stack: [
       { name: 'Python', color: L.Python },
@@ -271,8 +299,10 @@ const PROJECTS: Project[] = [
     id: 'atelier-nova',
     title: 'Atelier Nova',
     repo: 'ShHaWkK/atelier-nova',
-    description:
-      'Plateforme artisanale complète : site public premium + back-office admin (leads, devis, réservations, blog). Next.js 15 App Router, Prisma ORM, NextAuth v5, Tailwind.',
+    description: {
+      fr: 'Plateforme artisanale complète : site public premium + back-office admin (leads, devis, réservations, blog). Next.js 15 App Router, Prisma ORM, NextAuth v5, Tailwind.',
+      en: 'Complete craft-business platform: premium public site + admin back office (leads, quotes, bookings, blog). Next.js 15 App Router, Prisma ORM, NextAuth v5, Tailwind.',
+    },
     category: 'Web',
     stack: [
       { name: 'Next.js',    color: L.NextJs15 },
@@ -289,8 +319,10 @@ const PROJECTS: Project[] = [
     id: 'candipilot',
     title: 'CandiPilot',
     repo: 'ShHaWkK/CandiPilot',
-    description:
-      'Application web de gestion de candidatures : suivi des candidats, workflow de recrutement et tableau de bord RH. Next.js 15, Prisma ORM, déployé sur Vercel.',
+    description: {
+      fr: 'Application web de gestion de candidatures : suivi des candidats, workflow de recrutement et tableau de bord RH. Next.js 15, Prisma ORM, déployé sur Vercel.',
+      en: 'Job application tracker: candidate follow-up, recruitment workflow and HR dashboard. Next.js 15, Prisma ORM, deployed on Vercel.',
+    },
     category: 'Web',
     stack: [
       { name: 'Next.js',    color: L.NextJs15 },
@@ -306,8 +338,10 @@ const PROJECTS: Project[] = [
     id: 'bsrq-viewerhub',
     title: 'BSRQ ViewerHub',
     repo: 'ShHaWkK/BSRQ-ViewerHub',
-    description:
-      'Dashboard temps réel pour le monitoring de viewers YouTube lors d\'événements live : React frontend, Node.js/Express backend, PostgreSQL, Docker, export CSV.',
+    description: {
+      fr: 'Dashboard temps réel pour le monitoring de viewers YouTube lors d\'événements live : React frontend, Node.js/Express backend, PostgreSQL, Docker, export CSV.',
+      en: 'Real-time dashboard monitoring YouTube viewers during live events: React frontend, Node.js/Express backend, PostgreSQL, Docker, CSV export.',
+    },
     category: 'Web',
     stack: [
       { name: 'React',      color: L.React },
@@ -324,8 +358,10 @@ const PROJECTS: Project[] = [
     id: 'pve-vm-forge',
     title: 'PVE VM Forge',
     repo: 'ShHaWkK/pve-vm-forge',
-    description:
-      'Automatisation de création de VMs Proxmox depuis templates cloud-init (Ubuntu, Debian, Kali). Réduit le provisioning de heures à minutes via scripts Bash.',
+    description: {
+      fr: 'Automatisation de création de VMs Proxmox depuis templates cloud-init (Ubuntu, Debian, Kali). Réduit le provisioning de heures à minutes via scripts Bash.',
+      en: 'Automated Proxmox VM creation from cloud-init templates (Ubuntu, Debian, Kali). Cuts provisioning from hours to minutes with Bash scripts.',
+    },
     category: 'Tools',
     stack: [
       { name: 'Shell',  color: L.Shell },
@@ -340,8 +376,10 @@ const PROJECTS: Project[] = [
     id: 'jarvis-os',
     title: 'Jarvis OS',
     repo: 'ShHaWkK/jarvis-OS',
-    description:
-      'Assistant IA personnel auto-hébergé : pipeline vocal temps réel STT → LLM → TTS via LiveKit, mémoire conversationnelle et tâches autonomes en arrière-plan.',
+    description: {
+      fr: 'Assistant IA personnel auto-hébergé : pipeline vocal temps réel STT → LLM → TTS via LiveKit, mémoire conversationnelle et tâches autonomes en arrière-plan.',
+      en: 'Self-hosted personal AI assistant: real-time voice pipeline STT → LLM → TTS over LiveKit, conversational memory and autonomous background tasks.',
+    },
     category: 'Tools',
     stack: [
       { name: 'Python',  color: L.Python },
@@ -356,34 +394,40 @@ const PROJECTS: Project[] = [
 ]
 
 //  Design tokens per category 
-const CAT_CONFIG: Record<Cat, { border: string; bg: string; text: string; label: string; icon: React.ReactNode }> = {
+const CAT_CONFIG: Record<Cat, { border: string; bg: string; text: string; label: Txt; icon: React.ReactNode }> = {
   Security: {
     border: 'border-l-neon-red/60',
     bg:     'bg-neon-red/5',
     text:   'text-neon-red',
-    label:  'Security',
+    label:  { fr: 'Sécurité', en: 'Security' },
     icon:   <Shield className="w-3 h-3" />,
   },
   Web: {
     border: 'border-l-neon-blue/60',
     bg:     'bg-neon-blue/5',
     text:   'text-neon-blue',
-    label:  'Web',
+    label:  { fr: 'Web', en: 'Web' },
     icon:   <Globe className="w-3 h-3" />,
   },
   Tools: {
     border: 'border-l-neon-green/60',
     bg:     'bg-neon-green/5',
     text:   'text-neon-green',
-    label:  'Tools',
+    label:  { fr: 'Outils', en: 'Tools' },
     icon:   <Wrench className="w-3 h-3" />,
   },
 }
 
 const STATUS_DOT: Record<Status, string> = {
-  Active:    'bg-neon-green',
-  Completed: 'bg-neon-blue',
-  WIP:       'bg-cyber-yellow',
+  Active:    'bg-emerald-400',
+  Completed: 'bg-indigo-400',
+  WIP:       'bg-amber-300',
+}
+
+const STATUS_LABEL: Record<Status, Txt> = {
+  Active:    { fr: 'Actif', en: 'Active' },
+  Completed: { fr: 'Terminé', en: 'Completed' },
+  WIP:       { fr: 'En cours', en: 'In progress' },
 }
 
 //  Animation ─
@@ -396,6 +440,7 @@ const card = {
 //  Card component ─
 const ProjectCard = ({ p }: { p: Project }) => {
   const cfg = CAT_CONFIG[p.category]
+  const l = useL()
 
   return (
     <motion.article
@@ -403,15 +448,15 @@ const ProjectCard = ({ p }: { p: Project }) => {
       layout
       whileHover={{ y: -3 }}
       transition={{ duration: 0.15 }}
-      className={`group flex flex-col border-l-2 ${cfg.border} bg-[#0D1117] border border-gray-800/60 hover:border-gray-700 transition-colors duration-200 p-5`}
+      className={`group flex flex-col bg-[#0D1117] border border-gray-800/60 hover:border-gray-700 transition-colors duration-200 p-5`}
     >
       {/* Top row — category + status + year */}
       <div className="flex items-center justify-between mb-3">
-        <span className={`inline-flex items-center gap-1.5 font-code text-[10px] font-semibold ${cfg.text} ${cfg.bg} px-2 py-0.5 border border-current/20`}>
+        <span className={`inline-flex items-center gap-1.5 text-[10px] font-semibold ${cfg.text} ${cfg.bg} px-2 py-0.5 border border-current/20`}>
           {cfg.icon}
-          {cfg.label}
+          {l(cfg.label)}
         </span>
-        <div className="flex items-center gap-3 font-code text-[10px] text-gray-700">
+        <div className="flex items-center gap-3 text-[10px] text-gray-700">
           {p.stars !== undefined && (
             <span className="flex items-center gap-1">
               <Star className="w-2.5 h-2.5" />
@@ -426,7 +471,7 @@ const ProjectCard = ({ p }: { p: Project }) => {
           )}
           <span className="flex items-center gap-1.5">
             <span className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[p.status]}`} />
-            {p.status}
+            {l(STATUS_LABEL[p.status])}
           </span>
         </div>
       </div>
@@ -434,22 +479,22 @@ const ProjectCard = ({ p }: { p: Project }) => {
       {/* Repo / title */}
       <div className="mb-1">
         {p.repo && (
-          <span className="font-code text-[10px] text-gray-700 block mb-0.5">{p.repo}</span>
+          <span className="text-[10px] text-gray-600 block mb-0.5">{p.repo}</span>
         )}
-        <h3 className="font-bold text-white text-[0.95rem] leading-snug group-hover:text-neon-blue transition-colors duration-150">
+        <h3 className="font-bold text-white text-[0.95rem] leading-snug group-hover:text-indigo-300 transition-colors duration-150">
           {p.title}
         </h3>
       </div>
 
       {/* Description */}
       <p className="text-gray-500 text-xs leading-relaxed flex-1 mb-4 mt-1.5">
-        {p.description}
+        {l(p.description)}
       </p>
 
       {/* Language dots */}
       <div className="flex flex-wrap items-center gap-3 mb-4 pt-3 border-t border-gray-800/60">
         {p.stack.map(s => (
-          <span key={s.name} className="flex items-center gap-1.5 font-code text-[10px] text-gray-500">
+          <span key={s.name} className="flex items-center gap-1.5 text-[10px] text-gray-500">
             <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: s.color }} />
             {s.name}
           </span>
@@ -457,7 +502,7 @@ const ProjectCard = ({ p }: { p: Project }) => {
       </div>
 
       {/* Links */}
-      <div className="flex items-center gap-4 font-code text-[11px]">
+      <div className="flex items-center gap-4 text-[11px]">
         {p.github && (
           <a
             href={p.github}
@@ -477,7 +522,7 @@ const ProjectCard = ({ p }: { p: Project }) => {
             className={`inline-flex items-center gap-1.5 transition-colors duration-150 ${cfg.text} hover:opacity-80`}
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            {p.category === 'Web' ? 'Live' : 'Voir'}
+            {p.category === 'Web' ? l({ fr: 'En ligne', en: 'Live' }) : l({ fr: 'Voir', en: 'View' })}
           </a>
         )}
         <span className="ml-auto text-gray-800">{p.year}</span>
@@ -491,6 +536,8 @@ type Filter = Cat | 'All'
 
 const Projects = () => {
   const [filter, setFilter] = useState<Filter>('All')
+  const l = useL()
+  const tabLabel = (f: Filter) => (f === 'All' ? l({ fr: 'Tous', en: 'All' }) : l(CAT_CONFIG[f].label))
 
   const visible = filter === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === filter)
   const tabs: Filter[] = ['All', 'Security', 'Web', 'Tools']
@@ -501,7 +548,7 @@ const Projects = () => {
       <div
         className="absolute inset-0 z-0 pointer-events-none opacity-40"
         style={{
-          backgroundImage: 'radial-gradient(ellipse 70% 40% at 50% 0%, rgba(154,77,255,0.04) 0%, transparent 70%)',
+          backgroundImage: 'radial-gradient(ellipse 70% 40% at 50% 0%, rgba(99,102,241,0.04) 0%, transparent 70%)',
         }}
       />
 
@@ -515,12 +562,15 @@ const Projects = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mb-10"
         >
-          <p className="font-code text-xs text-neon-purple mb-2 tracking-widest uppercase">~/projects</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-1">
-            Ce que je construis
+          <p className="text-[11px] text-indigo-400 tracking-[0.2em] uppercase mb-3 font-medium">{l({ fr: 'Projets personnels', en: 'Personal projects' })}</p>
+          <h2 className="font-inter font-black text-white leading-none tracking-tight" style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
+            {l({ fr: 'Ce que je construis', en: 'What I build' })}
           </h2>
-          <p className="text-gray-600 text-sm max-w-md">
-            Outils de sécurité, sites web, scripts CTF — tout est open source ou lié.
+          <p className="text-gray-500 mt-3 text-sm max-w-md">
+            {l({
+              fr: 'Outils de sécurité, sites web, scripts CTF : tout est open source ou accessible en ligne.',
+              en: 'Security tools, websites, CTF scripts: everything is open source or available online.',
+            })}
           </p>
         </motion.div>
 
@@ -536,13 +586,13 @@ const Projects = () => {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3 py-1 font-code text-xs rounded-sm transition-all duration-150 border ${
+              className={`px-3 py-1 text-xs rounded-sm transition-all duration-150 border ${
                 filter === f
-                  ? 'bg-neon-purple/15 border-neon-purple/50 text-neon-purple'
+                  ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300'
                   : 'border-gray-800 text-gray-600 hover:text-gray-400 hover:border-gray-700'
               }`}
             >
-              {f}
+              {tabLabel(f)}
               <span className="ml-1.5 opacity-50">({count(f)})</span>
             </button>
           ))}
@@ -569,16 +619,16 @@ const Projects = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.25 }}
-          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 border-t border-gray-800/60 font-code text-[11px] text-gray-700"
+          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 border-t border-gray-800/60 text-[11px] text-gray-700"
         >
-          <span>{PROJECTS.length} projets</span>
+          <span>{PROJECTS.length} {l({ fr: 'projets', en: 'projects' })}</span>
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-neon-green" />
-            {PROJECTS.filter(p => p.status === 'Active').length} actifs
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            {PROJECTS.filter(p => p.status === 'Active').length} {l({ fr: 'actifs', en: 'active' })}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-cyber-yellow" />
-            {PROJECTS.filter(p => p.status === 'WIP').length} en cours
+            <span className="w-2 h-2 rounded-full bg-amber-300" />
+            {PROJECTS.filter(p => p.status === 'WIP').length} {l({ fr: 'en cours', en: 'in progress' })}
           </span>
           <a
             href="https://github.com/ShHaWkK"
@@ -587,7 +637,7 @@ const Projects = () => {
             className="ml-auto flex items-center gap-1.5 text-gray-600 hover:text-white transition-colors"
           >
             <Github className="w-3.5 h-3.5" />
-            Voir tout sur GitHub
+            {l({ fr: 'Voir tout sur GitHub', en: 'See everything on GitHub' })}
           </a>
         </motion.div>
 
