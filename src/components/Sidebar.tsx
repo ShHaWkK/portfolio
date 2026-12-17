@@ -9,9 +9,10 @@ import { useL } from '../i18n/useL'
 import type { L } from '../i18n/useL'
 import LangToggle from './LangToggle'
 import { GITHUB_URL, PWN_COLLEGE_URL, ROOTME_URL } from '../config/profiles'
+import { RECRUITER } from '../config/mode'
 
 //  Nav items ─
-const NAV: { id: string; label: L; icon: typeof Shield }[] = [
+const NAV_ALL: { id: string; label: L; icon: typeof Shield }[] = [
   { id: 'hero',           label: { fr: 'Accueil', en: 'Home' },                 icon: Shield },
   { id: 'about',          label: { fr: 'Profil', en: 'About' },                 icon: User },
   { id: 'skills',         label: { fr: 'Compétences', en: 'Skills' },           icon: Wrench },
@@ -23,6 +24,9 @@ const NAV: { id: string; label: L; icon: typeof Shield }[] = [
   { id: 'certifications', label: { fr: 'Formation', en: 'Education' },          icon: Award },
   { id: 'contact',        label: { fr: 'Contact', en: 'Contact' },              icon: Mail },
 ]
+
+// Version recruteur : sans les services web ni les réalisations clients
+const NAV = RECRUITER ? NAV_ALL.filter(n => n.id !== 'services' && n.id !== 'showcase') : NAV_ALL
 
 //  Inner sidebar (shared desktop + mobile) ─
 interface InnerProps {
@@ -67,7 +71,9 @@ const SidebarInner = ({ activeSection, scrollTo, scaleX, onClose }: InnerProps) 
       <p className="text-[11px] text-indigo-400 font-medium leading-snug">
         {l({ fr: 'Ingénieur cybersécurité', en: 'Cybersecurity engineer' })}
         <br />
-        {l({ fr: 'Développeur fullstack', en: 'Fullstack developer' })}
+        {RECRUITER
+          ? l({ fr: 'Analyste SOC / DevSecOps', en: 'SOC Analyst / DevSecOps' })
+          : l({ fr: 'Développeur fullstack', en: 'Fullstack developer' })}
       </p>
       <p className="text-[9px] text-zinc-600 mt-2 tracking-widest uppercase">
         Paris, France
@@ -114,7 +120,7 @@ const SidebarInner = ({ activeSection, scrollTo, scaleX, onClose }: InnerProps) 
     <div className="px-4 pb-5 pt-4 border-t border-white/[0.05] space-y-2.5">
 
       {/* ajmtech */}
-      <a
+      {!RECRUITER && <a
         href="https://ajmtech.fr"
         target="_blank"
         rel="noopener noreferrer"
@@ -123,7 +129,7 @@ const SidebarInner = ({ activeSection, scrollTo, scaleX, onClose }: InnerProps) 
         <Globe className="w-3 h-3" />
         <span>ajmtech.fr</span>
         <ExternalLink className="w-2.5 h-2.5 ml-auto opacity-50" />
-      </a>
+      </a>}
 
       {/* Social links */}
       <div className="flex gap-2">

@@ -3,8 +3,9 @@ import { useTranslation } from '../hooks/useLanguage'
 import { useL } from '../i18n/useL'
 import type { L } from '../i18n/useL'
 import { GITHUB_URL, PWN_COLLEGE_URL, ROOTME_URL, LINKEDIN_URL } from '../config/profiles'
+import { RECRUITER } from '../config/mode'
 
-const NAV: { label: L; href: string }[] = [
+const NAV_ALL: { label: L; href: string }[] = [
   { label: { fr: 'Profil', en: 'About' }, href: '#about' },
   { label: { fr: 'Parcours', en: 'Career' }, href: '#experience' },
   { label: { fr: 'Réalisations', en: 'Client work' }, href: '#showcase' },
@@ -13,12 +14,15 @@ const NAV: { label: L; href: string }[] = [
   { label: { fr: 'Contact', en: 'Contact' }, href: '#contact' },
 ]
 
+// Version recruteur : sans les réalisations clients
+const NAV = RECRUITER ? NAV_ALL.filter(n => n.href !== '#showcase') : NAV_ALL
+
 const LINKS = [
   { label: 'GitHub', href: GITHUB_URL, icon: Github },
   { label: 'LinkedIn', href: LINKEDIN_URL, icon: Linkedin },
   { label: 'pwn.college', href: PWN_COLLEGE_URL, icon: Flag },
   ...(ROOTME_URL ? [{ label: 'Root-Me', href: ROOTME_URL, icon: Flag }] : []),
-  { label: 'ajmtech.fr', href: 'https://ajmtech.fr', icon: Globe },
+  ...(RECRUITER ? [] : [{ label: 'ajmtech.fr', href: 'https://ajmtech.fr', icon: Globe }]),
 ]
 
 const Footer = () => {
@@ -35,7 +39,9 @@ const Footer = () => {
         <div>
           <p className="font-inter font-black text-white text-2xl tracking-tight">Alexandre UZAN</p>
           <p className="text-sm text-gray-500 mt-2 max-w-sm leading-relaxed">
-            {l({ fr: 'Ingénieur cybersécurité et développeur fullstack, basé à Paris. Plateformes web sur mesure via ajmtech.fr.', en: 'Cybersecurity engineer and fullstack developer based in Paris. Custom web platforms via ajmtech.fr.' })}
+            {RECRUITER
+              ? l({ fr: 'Analyste SOC / DevSecOps, Master 2 Cybersécurité, basé à Paris. Disponible en CDI dès septembre 2027.', en: 'SOC Analyst / DevSecOps, Cybersecurity Master student based in Paris. Available for a permanent role from September 2027.' })
+              : l({ fr: 'Ingénieur cybersécurité et développeur fullstack, basé à Paris. Plateformes web sur mesure via ajmtech.fr.', en: 'Cybersecurity engineer and fullstack developer based in Paris. Custom web platforms via ajmtech.fr.' })}
           </p>
         </div>
 

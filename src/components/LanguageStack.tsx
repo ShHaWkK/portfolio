@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { useL } from '../i18n/useL'
 import type { L } from '../i18n/useL'
+import { RECRUITER } from '../config/mode'
 
 // Language bars — inspired by github-linguist breakdown
 // Percentages are indicative of relative experience across repos
@@ -174,7 +175,7 @@ const LanguageStack = () => {
           {/* Footer */}
           <div className="mt-8 text-[11px] text-zinc-700 border-t border-zinc-800/60 pt-4 space-y-1">
             <div>{tr({ fr: '203 dépôts analysés · 8 langages détectés', en: '203 repositories analysed · 8 languages detected' })}</div>
-            <div className="text-zinc-600">{tr({ fr: 'Profil', en: 'Profile' })} : <span className="text-indigo-400/70">{tr({ fr: 'Fullstack + sécurité', en: 'Fullstack + security' })}</span></div>
+            <div className="text-zinc-600">{tr({ fr: 'Profil', en: 'Profile' })} : <span className="text-indigo-400/70">{RECRUITER ? tr({ fr: 'Sécurité + développement', en: 'Security + development' }) : tr({ fr: 'Fullstack + sécurité', en: 'Fullstack + security' })}</span></div>
           </div>
         </motion.div>
 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Github, ExternalLink, Shield, Globe, Wrench, Star, GitFork } from 'lucide-react'
 import { useL } from '../i18n/useL'
 import type { L as Txt } from '../i18n/useL'
+import { RECRUITER } from '../config/mode'
 
 //  Types ─
 type Cat    = 'Security' | 'Web' | 'Tools'
@@ -60,7 +61,7 @@ const L = {
 }
 
 //  Projects data ─
-const PROJECTS: Project[] = [
+const PROJECTS_ALL: Project[] = [
   {
     id: 'aegislegacy',
     title: 'AegisLegacy',
@@ -392,6 +393,9 @@ const PROJECTS: Project[] = [
     featured: true,
   },
 ]
+
+// Version recruteur : sans l'agence freelance
+const PROJECTS = RECRUITER ? PROJECTS_ALL.filter(p => p.id !== 'ajmtech') : PROJECTS_ALL
 
 //  Design tokens per category 
 const CAT_CONFIG: Record<Cat, { border: string; bg: string; text: string; label: Txt; icon: React.ReactNode }> = {

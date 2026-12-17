@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
+import { RECRUITER } from '../config/mode';
+import { applyRecruiterOverrides } from '../i18n/recruiter.overrides';
 
 // Types pour les langues supportées
 export type Language = 'fr' | 'en';
@@ -70,7 +72,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
         publications: publicationsModule.default[lang] || {}
       };
 
-      setTranslations(loadedTranslations);
+      setTranslations(RECRUITER ? applyRecruiterOverrides(lang, loadedTranslations) : loadedTranslations);
     } catch (error) {
       console.error('Erreur lors du chargement des traductions:', error);
       // En cas d'erreur, on initialise avec des objets vides

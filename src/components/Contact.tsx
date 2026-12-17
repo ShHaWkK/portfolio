@@ -3,13 +3,16 @@ import { motion } from 'framer-motion'
 import { Mail, MapPin, Send, Linkedin } from 'lucide-react'
 import { useTranslation } from '../hooks/useLanguage'
 import sendEmail from '../services/emailService'
+import { RECRUITER, RECRUITER_EMAIL } from '../config/mode'
+
+const EMAIL = RECRUITER ? RECRUITER_EMAIL : 'auzan@ajmtech.fr'
 
 const INFO = [
   {
     icon: Mail,
     key: 'email',
-    value: 'auzan@ajmtech.fr',
-    href: 'mailto:auzan@ajmtech.fr',
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
     color: '#6366F1',
   },
   {

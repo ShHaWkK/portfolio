@@ -2,18 +2,35 @@ import { motion } from 'framer-motion'
 import { ArrowRight, ExternalLink, Shield, Code2 } from 'lucide-react'
 import { useL } from '../i18n/useL'
 import type { L } from '../i18n/useL'
+import { RECRUITER } from '../config/mode'
 
-const STATS: { value: L; label: L; color: string }[] = [
+const STATS_FREELANCE: { value: L; label: L; color: string }[] = [
   { value: { fr: '4 ans', en: '4 yrs' },   label: { fr: "d'expérience", en: 'of experience' },          color: '#6366F1' },
   { value: { fr: 'Top 5 %', en: 'Top 5%' }, label: { fr: 'pwn.college', en: 'pwn.college' },            color: '#818CF8' },
   { value: { fr: '8+', en: '8+' },          label: { fr: 'clients grands comptes', en: 'major clients' }, color: '#10B981' },
   { value: { fr: '6+', en: '6+' },          label: { fr: 'projets open source', en: 'open-source projects' }, color: '#71717A' },
 ]
 
-const ROLES: { icon: typeof Code2; label: L; sub: L; color: string }[] = [
+const ROLES_FREELANCE: { icon: typeof Code2; label: L; sub: L; color: string }[] = [
   { icon: Code2,  label: { fr: 'Développeur fullstack', en: 'Fullstack developer' },      sub: { fr: "4 ans d'expérience", en: '4 years of experience' }, color: '#6366F1' },
   { icon: Shield, label: { fr: 'Ingénieur cybersécurité', en: 'Cybersecurity engineer' }, sub: { fr: 'Offensive & défensive', en: 'Offensive & defensive' }, color: '#818CF8' },
 ]
+
+// Version recruteur (VITE_PROFILE=recruteur) : mêmes blocs, sans la partie freelance
+const STATS_RECRUITER: { value: L; label: L; color: string }[] = [
+  { value: { fr: '3 ans', en: '3 yrs' },     label: { fr: "d'alternance", en: 'work-study' },            color: '#6366F1' },
+  { value: { fr: 'Top 5 %', en: 'Top 5%' },  label: { fr: 'pwn.college', en: 'pwn.college' },            color: '#818CF8' },
+  { value: { fr: 'M2', en: 'MSc' },           label: { fr: 'Cybersécurité (ESGI)', en: 'Cybersecurity (ESGI)' }, color: '#10B981' },
+  { value: { fr: '6+', en: '6+' },            label: { fr: 'projets open source', en: 'open-source projects' }, color: '#71717A' },
+]
+
+const ROLES_RECRUITER: { icon: typeof Code2; label: L; sub: L; color: string }[] = [
+  { icon: Shield, label: { fr: 'Analyste SOC / DevSecOps', en: 'SOC Analyst / DevSecOps' }, sub: { fr: "3 ans d'alternance", en: '3 years of work-study' }, color: '#6366F1' },
+  { icon: Code2,  label: { fr: 'Ingénieur cybersécurité', en: 'Cybersecurity engineer' },    sub: { fr: 'Offensive & défensive', en: 'Offensive & defensive' }, color: '#818CF8' },
+]
+
+const STATS = RECRUITER ? STATS_RECRUITER : STATS_FREELANCE
+const ROLES = RECRUITER ? ROLES_RECRUITER : ROLES_FREELANCE
 
 const fadeUp = (delay = 0) => ({
   hidden: { opacity: 0, y: 28 },
@@ -82,9 +99,19 @@ const Hero = () => {
           animate="show"
           className="text-zinc-400 text-base leading-relaxed max-w-lg mb-4"
         >
-          {l({ fr: 'Développeur fullstack et ingénieur cybersécurité avec', en: 'Fullstack developer and cybersecurity engineer with' })}{' '}
-          <span className="text-white font-semibold">{l({ fr: "4 ans d'expérience", en: '4 years of experience' })}</span>{' '}
-          {l({ fr: "dans la conception d'applications web complexes — de l'architecture au déploiement.", en: 'building complex web applications — from architecture to deployment.' })}
+          {RECRUITER ? (
+            <>
+              {l({ fr: 'Analyste SOC / DevSecOps en alternance et en Master 2 Cybersécurité (ESGI), avec', en: 'Work-study SOC Analyst / DevSecOps and Cybersecurity Master student (ESGI), with' })}{' '}
+              <span className="text-white font-semibold">{l({ fr: "3 ans d'alternance", en: '3 years of work-study' })}</span>{' '}
+              {l({ fr: 'en détection, réponse aux incidents, réseau et automatisation.', en: 'in detection, incident response, networking and automation.' })}
+            </>
+          ) : (
+            <>
+            {l({ fr: 'Développeur fullstack et ingénieur cybersécurité avec', en: 'Fullstack developer and cybersecurity engineer with' })}{' '}
+            <span className="text-white font-semibold">{l({ fr: "4 ans d'expérience", en: '4 years of experience' })}</span>{' '}
+            {l({ fr: "dans la conception d'applications web complexes — de l'architecture au déploiement.", en: 'building complex web applications — from architecture to deployment.' })}
+            </>
+          )}
         </motion.p>
 
         <motion.p
@@ -93,16 +120,22 @@ const Hero = () => {
           animate="show"
           className="text-zinc-500 text-sm leading-relaxed max-w-lg mb-10"
         >
-          {l({ fr: 'Expertise sécurité offensive · Réalisations via', en: 'Offensive security expertise · Projects delivered via' })}{' '}
-          <a
-            href="https://ajmtech.fr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white hover:text-indigo-300 transition-colors underline underline-offset-4 decoration-white/20"
-          >
-            ajmtech.fr
-          </a>{' '}
-          {l({ fr: "pour Givenchy, L'Oréal, Hermès, Prada, Caudalie…", en: "for Givenchy, L'Oréal, Hermès, Prada, Caudalie…" })}
+          {RECRUITER ? (
+            l({ fr: 'Environnement critique : mission Arianespace (Kourou – métropole) · Disponible en CDI dès septembre 2027', en: 'Critical environment: Arianespace assignment (Kourou – mainland France) · Available for a permanent role from September 2027' })
+          ) : (
+            <>
+            {l({ fr: 'Expertise sécurité offensive · Réalisations via', en: 'Offensive security expertise · Projects delivered via' })}{' '}
+            <a
+              href="https://ajmtech.fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-indigo-300 transition-colors underline underline-offset-4 decoration-white/20"
+            >
+              ajmtech.fr
+            </a>{' '}
+            {l({ fr: "pour Givenchy, L'Oréal, Hermès, Prada, Caudalie…", en: "for Givenchy, L'Oréal, Hermès, Prada, Caudalie…" })}
+            </>
+          )}
         </motion.p>
 
         {/* CTAs */}
@@ -114,12 +147,13 @@ const Hero = () => {
         >
           <button
             type="button"
-            onClick={() => document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById(RECRUITER ? 'experience' : 'showcase')?.scrollIntoView({ behavior: 'smooth' })}
             className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#09090B] font-semibold text-sm hover:bg-gray-100 transition-colors"
           >
-            {l({ fr: 'Voir mes réalisations', en: 'See my work' })}
+            {RECRUITER ? l({ fr: 'Voir mon parcours', en: 'See my experience' }) : l({ fr: 'Voir mes réalisations', en: 'See my work' })}
             <ArrowRight className="w-4 h-4" />
           </button>
+          {!RECRUITER && (
           <a
             href="https://ajmtech.fr"
             target="_blank"
@@ -129,6 +163,7 @@ const Hero = () => {
             <ExternalLink className="w-4 h-4" />
             ajmtech.fr
           </a>
+          )}
           <button
             type="button"
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}

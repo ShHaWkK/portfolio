@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { RECRUITER } from './config/mode'
 import './App.css'
 import { LanguageProvider } from './hooks/useLanguage'
 
@@ -37,13 +38,13 @@ function PortfolioPage() {
           <Skills />
           <Experience />
           <LanguageStack />
-          <WebRealisations />
-          <WebServices />
-          <Showcase />
+          {!RECRUITER && <WebRealisations />}
+          {!RECRUITER && <WebServices />}
+          {!RECRUITER && <Showcase />}
           <Projects />
           <Blog />
           <Certifications />
-          <Publications />
+          {!RECRUITER && <Publications />}
           <Contact />
         </main>
         <Footer />
@@ -58,9 +59,15 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/"    element={<PortfolioPage />} />
-          <Route path="/web" element={<WebPage />} />
-          <Route path="/realisations" element={<RealisationsPage />} />
-          <Route path="/projects" element={<RealisationsPage />} />
+          {RECRUITER ? (
+            <Route path="*" element={<Navigate to="/" replace />} />
+          ) : (
+            <>
+              <Route path="/web" element={<WebPage />} />
+              <Route path="/realisations" element={<RealisationsPage />} />
+              <Route path="/projects" element={<RealisationsPage />} />
+            </>
+          )}
         </Routes>
       </BrowserRouter>
     </LanguageProvider>
