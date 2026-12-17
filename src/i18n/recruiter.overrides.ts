@@ -146,6 +146,7 @@ const overrides: Record<'fr' | 'en', Record<string, any>> = {
     about: {
       description: {
         paragraph1: "I'm Alexandre Uzan, a Master's student in Cybersecurity at ESGI and a work-study <strong>SOC Analyst / DevSecOps</strong> at BSRQ MEDIA. My focus: <strong>detection</strong> and <strong>incident response</strong>, system hardening and defence automation.",
+        paragraph3: "My projects on GitHub (ShHaWkK) reflect my focus on <strong>monitoring</strong>, <strong>detection</strong> and <strong>automation</strong> of defence: honeypots, malware analysis, hardening tools.",
         paragraph4: "I'm looking for a <strong>permanent cybersecurity position starting September 2027</strong> (SOC, DevSecOps, pentest or GRC), after my Master's degree. Reach me by <strong>email</strong> or <strong>LinkedIn</strong>.",
       },
       terminal: {

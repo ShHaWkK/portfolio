@@ -395,7 +395,10 @@ const PROJECTS_ALL: Project[] = [
 ]
 
 // Version recruteur : sans l'agence freelance
-const PROJECTS = RECRUITER ? PROJECTS_ALL.filter(p => p.id !== 'ajmtech') : PROJECTS_ALL
+// et sans lien vers le site freelance depuis la carte « Portfolio »
+const PROJECTS = RECRUITER
+  ? PROJECTS_ALL.filter(p => p.id !== 'ajmtech').map(p => (p.id === 'portfolio' ? { ...p, demo: undefined } : p))
+  : PROJECTS_ALL
 
 //  Design tokens per category 
 const CAT_CONFIG: Record<Cat, { border: string; bg: string; text: string; label: Txt; icon: React.ReactNode }> = {
