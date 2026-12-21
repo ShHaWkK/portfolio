@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { ArrowLeft, ArrowRight, Mail } from 'lucide-react'
-import Showcase from '../components/Showcase'
+import Gallery from '../components/Gallery'
 import WebServices from '../components/WebServices'
 import LangToggle from '../components/LangToggle'
 import { useL } from '../i18n/useL'
@@ -55,7 +55,7 @@ const RealisationsPage = () => {
           })}
         </p>
         <div className="flex flex-wrap gap-3 mt-8">
-          <a href="#showcase" className="inline-flex items-center gap-2 px-5 py-2.5 border border-zinc-700 text-sm text-zinc-200 hover:border-zinc-500 transition-colors">
+          <a href="#galerie" className="inline-flex items-center gap-2 px-5 py-2.5 border border-zinc-700 text-sm text-zinc-200 hover:border-zinc-500 transition-colors">
             {l({ fr: 'Voir les projets', en: 'See the projects' })}
             <ArrowRight className="w-4 h-4" />
           </a>
@@ -66,7 +66,7 @@ const RealisationsPage = () => {
         </div>
       </section>
 
-      <Showcase />
+      <Gallery />
       <WebServices />
 
       <footer className="px-6 md:px-14 py-10 border-t border-white/[0.05] flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-600">

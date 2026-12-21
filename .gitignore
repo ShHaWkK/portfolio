@@ -33,3 +33,6 @@ dist-ssr
 .env*.local
 
 .playwright-mcp/
+
+# Generated pack for codeur.com (npm run codeur-pack)
+codeur-pack/

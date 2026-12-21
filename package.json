@@ -15,7 +15,8 @@
     "docker:compose": "docker-compose up -d",
     "docker:stop": "docker-compose down",
     "prebuild": "node scripts/fetch-cve.mjs",
-    "cve": "node scripts/fetch-cve.mjs"
+    "cve": "node scripts/fetch-cve.mjs",
+    "codeur-pack": "node scripts/build-codeur-pack.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.0.0",
