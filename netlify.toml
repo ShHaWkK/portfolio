@@ -11,8 +11,8 @@
   status = 200
 
 [[redirects]]
-  from = "/api/certfr"
-  to = "/.netlify/functions/certfr"
+  from = "/api/cve"
+  to = "/.netlify/functions/cve"
   status = 200
 
 [[redirects]]

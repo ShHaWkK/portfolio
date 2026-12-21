@@ -7,7 +7,7 @@ import {
 import { BLOG_POSTS, ALL_CATEGORIES, formatDate } from '../data/blogPosts'
 import type { PostCategory, BlogPost } from '../data/blogPosts'
 import BlogModal from './BlogModal'
-import CertFrFeed from './CertFrFeed'
+import CveWatch from './CveWatch'
 import { useL, useLang } from '../i18n/useL'
 
 const CATEGORY_ACCENT: Record<string, string> = {
@@ -252,7 +252,7 @@ const Blog = () => {
             </motion.div>
           </AnimatePresence>
 
-          <CertFrFeed />
+          <CveWatch />
 
           {/* Stats bar */}
           <motion.div
