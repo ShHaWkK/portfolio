@@ -43,10 +43,21 @@ const experiencesFr = [
     ],
   },
   {
+    role: "Formateur technique indépendant",
+    company: "Organismes de formation certifiés Qualiopi",
+    period: "06/2026 - 11/2026",
+    commandId: "EXP_0x03",
+    description: [
+      "Une dizaine de sessions animées pour des professionnels",
+      "Thèmes : détection SOC, Cyber Threat Intelligence, sécurité Windows, développement sécurisé (OWASP), réseaux, infrastructure, VMware, Docker et GitLab CI/CD",
+      "Conception des supports, des travaux pratiques et des évaluations des acquis",
+    ],
+  },
+  {
     role: "Développeur Web (Stages)",
     company: "First Conseil",
     period: "2023 - 2024",
-    commandId: "EXP_0x03",
+    commandId: "EXP_0x04",
     description: [
       "Applications web React.js, TypeScript, PHP/Laravel, Python et SQL, prototypage Figma",
       "Serveurs applicatifs Nginx, Apache, Tomcat et sécurisation des échanges OpenSSH",
@@ -96,10 +107,21 @@ const experiencesEn = [
     ],
   },
   {
+    role: "Independent Technical Trainer",
+    company: "Qualiopi-certified training organisations",
+    period: "06/2026 - 11/2026",
+    commandId: "EXP_0x03",
+    description: [
+      "About ten training sessions delivered to professionals",
+      "Topics: SOC detection, Cyber Threat Intelligence, Windows security, secure development (OWASP), networking, infrastructure, VMware, Docker and GitLab CI/CD",
+      "Course materials, hands-on labs and learning assessments",
+    ],
+  },
+  {
     role: "Web Developer (Internships)",
     company: "First Conseil",
     period: "2023 - 2024",
-    commandId: "EXP_0x03",
+    commandId: "EXP_0x04",
     description: [
       "Web applications with React.js, TypeScript, PHP/Laravel, Python and SQL, Figma prototyping",
       "Nginx, Apache, Tomcat application servers and OpenSSH hardening",
