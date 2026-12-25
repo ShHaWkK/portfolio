@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { useTranslation } from '../hooks/useLanguage'
 import SectionHeader, { sectionShell, sectionDivider, fadeUp } from './SectionHeader'
 import { useL } from '../i18n/useL'
+import { RECRUITER } from '../config/mode'
 
 interface Exp {
   role: string
@@ -24,7 +25,9 @@ const Experience = () => {
       <SectionHeader
         eyebrow={l({ fr: 'Parcours', en: 'Career' })}
         title={content.title || 'Expérience'}
-        intro={l({ fr: 'Alternance chez BSRQ Media depuis 2024 : administration systèmes et réseaux, puis SOC et développement des plateformes événementielles.', en: 'Work-study at BSRQ Media since 2024: systems and network administration, then SOC and development of event platforms.' })}
+        intro={RECRUITER
+          ? l({ fr: 'Alternance chez BSRQ Media depuis 2024 : administration systèmes et réseaux, puis SOC et DevSecOps ; formateur pour des organismes certifiés Qualiopi.', en: 'Work-study at BSRQ Media since 2024: systems and network administration, then SOC and DevSecOps; trainer for Qualiopi-certified training organisations.' })
+          : l({ fr: 'Alternance chez BSRQ Media depuis 2024 : administration systèmes et réseaux, puis SOC et développement des plateformes événementielles.', en: 'Work-study at BSRQ Media since 2024: systems and network administration, then SOC and development of event platforms.' })}
       />
 
       <ol className="border-t border-zinc-800/70">
