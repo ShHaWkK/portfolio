@@ -18,14 +18,14 @@ const ROLES_FREELANCE: { icon: typeof Code2; label: L; sub: L; color: string }[]
 
 // Version recruteur (VITE_PROFILE=recruteur) : mêmes blocs, sans la partie freelance
 const STATS_RECRUITER: { value: L; label: L; color: string }[] = [
-  { value: { fr: '3 ans', en: '3 yrs' },     label: { fr: "d'alternance", en: 'work-study' },            color: '#6366F1' },
+  { value: { fr: '2 ans+', en: '2+ yrs' },   label: { fr: "d'expérience terrain", en: 'hands-on experience' },            color: '#6366F1' },
   { value: { fr: 'Top 5 %', en: 'Top 5%' },  label: { fr: 'pwn.college', en: 'pwn.college' },            color: '#818CF8' },
   { value: { fr: 'M2', en: 'MSc' },           label: { fr: 'Cybersécurité (ESGI)', en: 'Cybersecurity (ESGI)' }, color: '#10B981' },
   { value: { fr: '6+', en: '6+' },            label: { fr: 'projets open source', en: 'open-source projects' }, color: '#71717A' },
 ]
 
 const ROLES_RECRUITER: { icon: typeof Code2; label: L; sub: L; color: string }[] = [
-  { icon: Shield, label: { fr: 'Analyste SOC / DevSecOps', en: 'SOC Analyst / DevSecOps' }, sub: { fr: "3 ans d'alternance", en: '3 years of work-study' }, color: '#6366F1' },
+  { icon: Shield, label: { fr: 'Analyste SOC / DevSecOps', en: 'SOC Analyst / DevSecOps' }, sub: { fr: 'Chez BSRQ MEDIA depuis 2024', en: 'At BSRQ MEDIA since 2024' }, color: '#6366F1' },
   { icon: Code2,  label: { fr: 'Ingénieur cybersécurité', en: 'Cybersecurity engineer' },    sub: { fr: 'Offensive & défensive', en: 'Offensive & defensive' }, color: '#818CF8' },
 ]
 
@@ -101,8 +101,8 @@ const Hero = () => {
         >
           {RECRUITER ? (
             <>
-              {l({ fr: 'Analyste SOC / DevSecOps en alternance et en Master 2 Cybersécurité (ESGI), avec', en: 'Work-study SOC Analyst / DevSecOps and Cybersecurity Master student (ESGI), with' })}{' '}
-              <span className="text-white font-semibold">{l({ fr: "3 ans d'alternance", en: '3 years of work-study' })}</span>{' '}
+              {l({ fr: 'Analyste SOC / DevSecOps chez BSRQ MEDIA et en Master 2 Cybersécurité (ESGI), avec', en: 'SOC Analyst / DevSecOps at BSRQ MEDIA and Cybersecurity Master student (ESGI), with' })}{' '}
+              <span className="text-white font-semibold">{l({ fr: "plus de 2 ans d'expérience", en: 'over 2 years of experience' })}</span>{' '}
               {l({ fr: 'en détection, réponse aux incidents, réseau et automatisation.', en: 'in detection, incident response, networking and automation.' })}
             </>
           ) : (

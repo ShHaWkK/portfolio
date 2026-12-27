@@ -72,8 +72,8 @@ const DOMAINS: Domain[] = [
     icon: ShieldCheck,
     title: { fr: 'Défense & SOC', en: 'Defense & SOC' },
     summary: {
-      fr: 'Analyste SOC en alternance : détection, investigation et réponse à incident au quotidien.',
-      en: 'SOC analyst (work-study): detection, investigation and incident response every day.',
+      fr: 'Analyste SOC : détection, investigation et réponse à incident au quotidien.',
+      en: 'SOC analyst: detection, investigation and incident response every day.',
     },
     points: {
       fr: [

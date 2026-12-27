@@ -4,7 +4,7 @@
 
 const experiencesFr = [
   {
-    role: "Analyste SOC / DevSecOps (Alternance)",
+    role: "Analyste SOC / DevSecOps",
     company: "BSRQ MEDIA",
     period: "09/2025 - Aujourd'hui",
     commandId: "EXP_0x00",
@@ -18,7 +18,7 @@ const experiencesFr = [
     ],
   },
   {
-    role: "Mission Arianespace : réseau, diffusion et support (Alternance)",
+    role: "Mission Arianespace : réseau, diffusion et support",
     company: "BSRQ MEDIA – Kourou / Paris",
     period: "2024 - Aujourd'hui",
     commandId: "EXP_0x01",
@@ -31,7 +31,7 @@ const experiencesFr = [
     ],
   },
   {
-    role: "Administrateur Systèmes & Réseaux (Alternance)",
+    role: "Administrateur Systèmes & Réseaux",
     company: "BSRQ MEDIA",
     period: "09/2024 - 08/2025",
     commandId: "EXP_0x02",
@@ -68,7 +68,7 @@ const experiencesFr = [
 
 const experiencesEn = [
   {
-    role: "SOC Analyst / DevSecOps (Work-study)",
+    role: "SOC Analyst / DevSecOps",
     company: "BSRQ MEDIA",
     period: "09/2025 - Present",
     commandId: "EXP_0x00",
@@ -82,7 +82,7 @@ const experiencesEn = [
     ],
   },
   {
-    role: "Arianespace assignment: network, broadcast and support (Work-study)",
+    role: "Arianespace assignment: network, broadcast and support",
     company: "BSRQ MEDIA – Kourou / Paris",
     period: "2024 - Present",
     commandId: "EXP_0x01",
@@ -95,7 +95,7 @@ const experiencesEn = [
     ],
   },
   {
-    role: "Systems & Network Administrator (Work-study)",
+    role: "Systems & Network Administrator",
     company: "BSRQ MEDIA",
     period: "09/2024 - 08/2025",
     commandId: "EXP_0x02",
@@ -135,13 +135,13 @@ const overrides: Record<'fr' | 'en', Record<string, any>> = {
     experience: {
       experiences: experiencesFr,
       terminal: {
-        active: "En alternance jusqu'en 09/2027",
+        active: "Analyste SOC / DevSecOps chez BSRQ MEDIA",
         focusAreas: "SOC, DevSecOps, Sécurité réseau",
       },
     },
     about: {
       description: {
-        paragraph1: "Je suis Alexandre Uzan, en Master 2 Cybersécurité à l'ESGI et en alternance chez BSRQ MEDIA comme <strong>Analyste SOC / DevSecOps</strong>. Mon focus : <strong>détection</strong> et <strong>réponse aux incidents</strong>, durcissement des systèmes et automatisation de la défense.",
+        paragraph1: "Je suis Alexandre Uzan, en Master 2 Cybersécurité à l'ESGI et en poste chez BSRQ MEDIA comme <strong>Analyste SOC / DevSecOps</strong>. Mon focus : <strong>détection</strong> et <strong>réponse aux incidents</strong>, durcissement des systèmes et automatisation de la défense.",
         paragraph4: "Je recherche un <strong>CDI en cybersécurité à partir de septembre 2027</strong> (SOC, DevSecOps, pentest ou GRC), à l'issue de mon Master. Contact par <strong>email</strong> ou <strong>LinkedIn</strong>.",
       },
       terminal: {
@@ -161,13 +161,13 @@ const overrides: Record<'fr' | 'en', Record<string, any>> = {
     experience: {
       experiences: experiencesEn,
       terminal: {
-        active: "Work-study until 09/2027",
+        active: "SOC Analyst / DevSecOps at BSRQ MEDIA",
         focusAreas: "SOC, DevSecOps, Network security",
       },
     },
     about: {
       description: {
-        paragraph1: "I'm Alexandre Uzan, a Master's student in Cybersecurity at ESGI and a work-study <strong>SOC Analyst / DevSecOps</strong> at BSRQ MEDIA. My focus: <strong>detection</strong> and <strong>incident response</strong>, system hardening and defence automation.",
+        paragraph1: "I'm Alexandre Uzan, a Master's student in Cybersecurity at ESGI and a <strong>SOC Analyst / DevSecOps</strong> at BSRQ MEDIA. My focus: <strong>detection</strong> and <strong>incident response</strong>, system hardening and defence automation.",
         paragraph3: "My projects on GitHub (ShHaWkK) reflect my focus on <strong>monitoring</strong>, <strong>detection</strong> and <strong>automation</strong> of defence: honeypots, malware analysis, hardening tools.",
         paragraph4: "I'm looking for a <strong>permanent cybersecurity position starting September 2027</strong> (SOC, DevSecOps, pentest or GRC), after my Master's degree. Reach me by <strong>email</strong> or <strong>LinkedIn</strong>.",
       },
