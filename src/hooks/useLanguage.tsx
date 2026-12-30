@@ -43,7 +43,6 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
         contactModule,
         certificationsModule,
         technologiesModule,
-        publicationsModule
       ] = await Promise.all([
         import('../i18n/common.content.tsx'),
         import('../i18n/hero.content.tsx'),
@@ -54,7 +53,6 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
         import('../i18n/contact.content.tsx'),
         import('../i18n/certifications.content.tsx'),
         import('../i18n/technologies.content.tsx'),
-        import('../i18n/publications.content.tsx')
       ]);
       
       const loadedTranslations: Record<string, any> = {
@@ -67,7 +65,6 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
         contact: contactModule.default[lang] || {},
         certifications: certificationsModule.default[lang] || {},
         technologies: technologiesModule.default[lang] || {},
-        publications: publicationsModule.default[lang] || {}
       };
 
       setTranslations(loadedTranslations);
@@ -84,7 +81,6 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
         contact: {},
         certifications: {},
         technologies: {},
-        publications: {}
       });
     } finally {
       setIsLoading(false);

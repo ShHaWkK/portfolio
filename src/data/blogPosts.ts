@@ -690,42 +690,6 @@ Looney Tunables is notable because it affects **the dynamic linker itself**, a c
 - Qualys Research: https://blog.qualys.com/vulnerabilities-threat-research/2023/10/03/cve-2023-4911-looney-tunables-local-privilege-escalation-in-the-glibcs-ld-so
 - glibc patch: https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=1056e5b4c3f2d90ed2b4a55f96add28da2f4c8fa`
 
-const EN_CTF = `## Introduction
-
-This post is a template ready to be filled with your next CTF write-up.
-
-To publish a write-up, send me:
-
-- **Machine / challenge name**
-- **Platform** (HackTheBox, TryHackMe, pwn.college, Root-Me…)
-- **Category and difficulty**
-- **Your steps**: reconnaissance, exploitation, privilege escalation
-- **The commands used**
-
-## Step 1 — Reconnaissance
-
-\`\`\`bash
-nmap -sC -sV -oA scan <IP>
-\`\`\`
-
-Content coming soon.
-
-## Step 2 — Initial exploitation
-
-Content coming soon.
-
-## Step 3 — Privilege escalation
-
-Content coming soon.
-
-## Flags
-
-- **User flag:** \`HTB{...}\`
-- **Root flag:** \`HTB{...}\`
-
-## Conclusion
-
-Content coming soon.`
 
 // ─ POSTS
 export const BLOG_POSTS: BlogPost[] = [
@@ -1464,64 +1428,6 @@ Looney Tunables est remarquable car elle affecte **le linker dynamique lui-même
   },
 
   //  CTF placeholder
-  {
-    id: 'ctf-template-001',
-    title: {
-      fr: 'Write-Up CTF — À venir',
-      en: 'CTF write-up — coming soon',
-    },
-    category: 'CTF',
-    date: '2025-05-01',
-    readTime: 8,
-    difficulty: 'Medium',
-    platform: 'HackTheBox',
-    tags: ['Web', 'SQLi', 'Privesc'],
-    coverGradient: 'linear-gradient(135deg, rgba(0,229,255,0.15) 0%, rgba(154,77,255,0.08) 100%)',
-    excerpt: {
-      fr: 'Template pour mes prochains write-ups CTF. Envoie-moi le contenu (machine name, steps, flags) et je publie l\'article ici.',
-      en: 'A template for my next CTF write-ups. Send me the content (machine name, steps, flags) and I publish the article here.',
-    },
-    content: {
-      fr: `## Introduction
-
-Ce post est un template prêt à être rempli avec ton prochain write-up CTF.
-
-Pour publier un write-up, envoie-moi :
-
-- **Nom de la machine / challenge**
-- **Plateforme** (HackTheBox, TryHackMe, pwn.college, Root-Me…)
-- **Catégorie et difficulté**
-- **Tes étapes** : reconnaissance, exploitation, privesc
-- **Les commandes utilisées**
-
-## Étape 1 — Reconnaissance
-
-\`\`\`bash
-nmap -sC -sV -oA scan <IP>
-\`\`\`
-
-Contenu à venir.
-
-## Étape 2 — Exploitation initiale
-
-Contenu à venir.
-
-## Étape 3 — Élévation de privilèges
-
-Contenu à venir.
-
-## Flags
-
-- **User flag :** \`HTB{...}\`
-- **Root flag :** \`HTB{...}\`
-
-## Conclusion
-
-Contenu à venir.`,
-      en: EN_CTF,
-    },
-  },
-
 ]
 // 
 

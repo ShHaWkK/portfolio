@@ -10,6 +10,7 @@ const NAV: { label: L; href: string }[] = [
   { label: { fr: 'Réalisations', en: 'Client work' }, href: '#showcase' },
   { label: { fr: 'Projets', en: 'Projects' }, href: '#projects' },
   { label: { fr: 'Blog & veille CVE', en: 'Blog & CVE watch' }, href: '#blog' },
+  { label: { fr: 'CV', en: 'CV' }, href: '/cv' },
   { label: { fr: 'Contact', en: 'Contact' }, href: '#contact' },
 ]
 

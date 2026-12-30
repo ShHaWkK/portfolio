@@ -6,10 +6,10 @@ export default {
     validationStatus: "Validé",
     certifications: [
       {
-        title: "Master 1 Cybersécurité",
+        title: "Master Cybersécurité",
         issuer: "ESGI Paris",
         date: "2025 - Actuellement",
-        status: "En attente",
+        status: "En cours",
         description: "Formation avancée en cybersécurité (en cours) : tests d'intrusion, sécurité des systèmes et gestion des risques."
       },
       {
@@ -55,7 +55,7 @@ export default {
       command: "cat education.log",
       degrees: [
         {
-          title: "Master 1 Cybersécurité",
+          title: "Master Cybersécurité",
           institution: "ESGI",
           period: "2025 - En cours",
           description: "Formation spécialisée en cybersécurité, tests d'intrusion, forensique numérique et gestion des risques."

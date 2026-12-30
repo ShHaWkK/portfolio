@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, ExternalLink, Shield, Code2 } from 'lucide-react'
+import { ArrowRight, ExternalLink, FileText, Shield, Code2 } from 'lucide-react'
 import { useL } from '../i18n/useL'
 import type { L } from '../i18n/useL'
 
@@ -120,6 +120,13 @@ const Hero = () => {
             {l({ fr: 'Voir mes réalisations', en: 'See my work' })}
             <ArrowRight className="w-4 h-4" />
           </button>
+          <a
+            href="/cv"
+            className="inline-flex items-center gap-2 px-6 py-3 border border-zinc-600 text-white font-semibold text-sm hover:border-zinc-400 transition-colors"
+          >
+            <FileText className="w-4 h-4" />
+            {l({ fr: 'Mon CV', en: 'My CV' })}
+          </a>
           <a
             href="https://ajmtech.fr"
             target="_blank"

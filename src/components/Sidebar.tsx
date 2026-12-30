@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import {
   Github, ExternalLink, Globe, Menu, X,
   User, Wrench, Flag, Briefcase, Code, BookOpen, Mail,
-  Award, ChevronRight, Shield, Layers,
+  Award, ChevronRight, Shield, Layers, FileText,
 } from 'lucide-react'
 import { useL } from '../i18n/useL'
 import type { L } from '../i18n/useL'
@@ -112,6 +112,15 @@ const SidebarInner = ({ activeSection, scrollTo, scaleX, onClose }: InnerProps) 
 
     {/*  Footer  */}
     <div className="px-4 pb-5 pt-4 border-t border-white/[0.05] space-y-2.5">
+
+      {/* CV */}
+      <a
+        href="/cv"
+        className="flex items-center gap-2 px-3 py-2 text-[10px] text-white border border-zinc-700 hover:border-zinc-500 transition-all duration-150 rounded-sm"
+      >
+        <FileText className="w-3 h-3" />
+        <span>{l({ fr: 'Mon CV', en: 'My CV' })}</span>
+      </a>
 
       {/* ajmtech */}
       <a

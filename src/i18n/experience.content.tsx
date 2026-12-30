@@ -4,7 +4,19 @@ export default {
     command: "ls -la ~/experience/",
     experiences: [
       {
-        role: "Alternance - Analyste SOC & Developer",
+        role: "Ingénieur cybersécurité & développeur fullstack (indépendant)",
+        company: "AJM TECH",
+        period: "2023 - Aujourd'hui",
+        commandId: "EXP_0x05",
+        description: [
+          "Migration Graylog en cours : centralisation de logs, environ 20 To de données",
+          "Plateformes de réservation et billetterie : PostgreSQL, quotas, QR code, exports Excel",
+          "Architectures AWS de production : WAF, RDS, reverse proxy, haute disponibilité",
+          "Tests de charge et sécurisation avant les pics de connexion"
+        ]
+      },
+      {
+        role: "Analyste SOC & développeur",
         company: "BSRQ MEDIA",
         period: "10/2025 - Aujourd'hui",
         commandId: "EXP_0x00",
@@ -19,7 +31,7 @@ export default {
         ]
       },
       {
-        role: "Administrateur Système et Réseau (Alternance)",
+        role: "Administrateur systèmes et réseaux",
         company: "BSRQ MEDIA",
         period: "09/2024 - 10/2025",
         commandId: "EXP_0x01",
@@ -38,7 +50,6 @@ export default {
         description: [
           "Développement d'applications web avec Laravel, PHP, SQL",
           "Prototypage Figma, application web Recette",
-          "Développement d'un malware basé sur LID_PRELOAD pour octroyer les droits SSH",
           "Sécurisation entre le client et un serveur OpenSSH, Mise en place de fonctionnalités avancées"
         ]
       },
@@ -48,7 +59,7 @@ export default {
         period: "07/2020 - 08/2020",
         commandId: "EXP_0x03",
         description: [
-          "Accès Point permettant la capture/analyse de paquets et la redirection des victimes",
+          "Point d'accès de test pour la capture et l'analyse de paquets",
           "Réalisation d'un Pentest sur l'infrastructure réseau",
           "Exploitation de vulnérabilités WiFi, analyse de sécurité réseau",
           "Rédaction de rapports de sécurité et recommandations"
@@ -82,7 +93,19 @@ export default {
     command: "ls -la ~/experience/",
     experiences: [
       {
-        role: "Work-study — SOC Analyst & Developer",
+        role: "Cybersecurity engineer & fullstack developer (freelance)",
+        company: "AJM TECH",
+        period: "2023 - Present",
+        commandId: "EXP_0x05",
+        description: [
+          "Ongoing Graylog migration: log centralisation, around 20 TB of data",
+          "Booking and ticketing platforms: PostgreSQL, quotas, QR codes, Excel exports",
+          "Production AWS architectures: WAF, RDS, reverse proxy, high availability",
+          "Load testing and hardening ahead of traffic peaks"
+        ]
+      },
+      {
+        role: "SOC Analyst & Developer",
         company: "BSRQ MEDIA",
         period: "10/2025 - Present",
         commandId: "EXP_0x00",
@@ -97,7 +120,7 @@ export default {
         ]
       },
       {
-        role: "System and Network Administrator (Work-Study)",
+        role: "System and Network Administrator",
         company: "BSRQ MEDIA",
         period: "09/2024 - 10/2025",
         commandId: "EXP_0x01",
@@ -116,7 +139,6 @@ export default {
         description: [
           "Web application development with Laravel, PHP, SQL",
           "Figma prototyping, Recipe web application",
-          "Development of LID_PRELOAD-based malware to grant SSH rights",
           "Security between client and OpenSSH server, advanced features implementation"
         ]
       },
@@ -126,7 +148,7 @@ export default {
         period: "07/2020 - 08/2020",
         commandId: "EXP_0x03",
         description: [
-          "Access Point for packet capture/analysis and victim redirection",
+          "Test access point for packet capture and analysis",
           "Network infrastructure penetration testing",
           "WiFi vulnerability exploitation, network security analysis",
           "Security report writing and recommendations"
@@ -179,7 +201,6 @@ export default {
         description: [
           "Разработка веб-приложений с использованием Laravel, PHP, SQL",
           "Прототипирование в Figma, веб-приложение Recipe",
-          "Разработка вредоносного ПО на основе LID_PRELOAD для предоставления SSH-доступа",
           "Безопасность между клиентом и сервером OpenSSH, внедрение расширенных функций"
         ]
       },
@@ -242,7 +263,6 @@ export default {
         description: [
           "Webanwendungsentwicklung mit Laravel, PHP, SQL",
           "Figma-Prototyping, Rezept-Webanwendung",
-          "Entwicklung von LID_PRELOAD-basierter Malware zur SSH-Rechtevergabe",
           "Sicherheit zwischen Client und OpenSSH-Server, Implementierung fortgeschrittener Funktionen"
         ]
       },
@@ -305,7 +325,6 @@ export default {
         description: [
           "Desarrollo de aplicaciones web con Laravel, PHP, SQL",
           "Prototipado en Figma, aplicación web de recetas",
-          "Desarrollo de malware basado en LID_PRELOAD para otorgar derechos SSH",
           "Seguridad entre cliente y servidor OpenSSH, implementación de funciones avanzadas"
         ]
       },

@@ -16,6 +16,7 @@
     "docker:stop": "docker-compose down",
     "prebuild": "node scripts/fetch-cve.mjs",
     "cve": "node scripts/fetch-cve.mjs",
+    "cv-pdf": "node scripts/build-cv-pdf.mjs",
     "codeur-pack": "node scripts/build-codeur-pack.mjs"
   },
   "dependencies": {

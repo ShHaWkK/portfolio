@@ -7,4 +7,3 @@ export { default as projects } from './projects.content.tsx';
 export { default as contact } from './contact.content.tsx';
 export { default as certifications } from './certifications.content.tsx';
 export { default as technologies } from './technologies.content.tsx';
-export { default as publications } from './publications.content.tsx';

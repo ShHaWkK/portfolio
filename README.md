@@ -32,7 +32,7 @@ Portfolio professionnel moderne et réactif pour présenter mes compétences en 
 - **Expérience** - Parcours professionnel
 - **Projets** - Projets significatifs
 - **Certifications** - Formations et certifications
-- **Publications** - Articles et conférences
+- **CV** - Page `/cv`, un CV par type de poste (PDF générés avec `npm run cv-pdf`)
 - **Contact** - Formulaire de contact et informations
 
 ## 🚀 Installation et démarrage

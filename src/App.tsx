@@ -10,16 +10,15 @@ import Skills         from './components/Skills'
 import Experience     from './components/Experience'
 import WebServices      from './components/WebServices'
 import LanguageStack    from './components/LanguageStack'
-import WebRealisations  from './components/WebRealisations'
 import Showcase         from './components/Showcase'
 import Projects         from './components/Projects'
 import Blog           from './components/Blog'
 import Certifications from './components/Certifications'
-import Publications   from './components/Publications'
 import Contact        from './components/Contact'
 import Footer         from './components/Footer'
 import WebPage        from './pages/WebPage'
 import RealisationsPage from './pages/RealisationsPage'
+import CvPage from './pages/CvPage'
 
 function PortfolioPage() {
   useEffect(() => {
@@ -37,13 +36,11 @@ function PortfolioPage() {
           <Skills />
           <Experience />
           <LanguageStack />
-          <WebRealisations />
           <WebServices />
           <Showcase />
           <Projects />
           <Blog />
           <Certifications />
-          <Publications />
           <Contact />
         </main>
         <Footer />
@@ -60,6 +57,7 @@ function App() {
           <Route path="/"    element={<PortfolioPage />} />
           <Route path="/web" element={<WebPage />} />
           <Route path="/realisations" element={<RealisationsPage />} />
+          <Route path="/cv" element={<CvPage />} />
           <Route path="/projects" element={<RealisationsPage />} />
         </Routes>
       </BrowserRouter>

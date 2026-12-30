@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Crosshair, ShieldCheck, Network, LayoutTemplate, Cloud, Radio, Cpu, Bot, ArrowUpRight, Github, Flag,
+  Crosshair, ShieldCheck, Network, LayoutTemplate, Cloud, Radio, Cpu, Bot, Database, ArrowUpRight, Github, Flag,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import {
@@ -72,8 +72,8 @@ const DOMAINS: Domain[] = [
     icon: ShieldCheck,
     title: { fr: 'Défense & SOC', en: 'Defense & SOC' },
     summary: {
-      fr: 'Analyste SOC en alternance : détection, investigation et réponse à incident au quotidien.',
-      en: 'SOC analyst (work-study): detection, investigation and incident response every day.',
+      fr: 'Détection, investigation et réponse à incident au quotidien.',
+      en: 'Detection, investigation and incident response every day.',
     },
     points: {
       fr: [
@@ -202,6 +202,37 @@ const DOMAINS: Domain[] = [
     ],
   },
   {
+    id: 'data',
+    icon: Database,
+    title: { fr: 'Données & logs', en: 'Data & logs' },
+    summary: {
+      fr: 'Collecte, centralisation et exploitation de données techniques, avec une migration Graylog d’environ 20 To en cours.',
+      en: 'Collecting, centralising and using technical data, with a Graylog migration of around 20 TB under way.',
+    },
+    points: {
+      fr: [
+        'Pipelines de collecte et de corrélation d’événements (Azure)',
+        'Centralisation de logs : Graylog, Elastic, Wazuh',
+        'Bases PostgreSQL et MySQL, ORM Prisma',
+        'APIs de données avec FastAPI et Node.js',
+        'Suivi d’audience en temps réel et exports CSV / Excel',
+        'Traçabilité et contrôle des accès dès la conception',
+      ],
+      en: [
+        'Event collection and correlation pipelines (Azure)',
+        'Log centralisation: Graylog, Elastic, Wazuh',
+        'PostgreSQL and MySQL databases, Prisma ORM',
+        'Data APIs with FastAPI and Node.js',
+        'Real-time audience tracking and CSV / Excel exports',
+        'Traceability and access control by design',
+      ],
+    },
+    tools: [
+      t('Python', siPython), t('PostgreSQL', siPostgresql), t('MySQL', siMysql), t('Prisma', siPrisma), t('FastAPI', siFastapi),
+      t('Graylog'), t('Elastic', siElastic), t('Grafana', siGrafana), t('Azure Functions', siMicrosoftazure),
+    ],
+  },
+  {
     id: 'streaming',
     icon: Radio,
     title: { fr: 'Streaming & vidéo', en: 'Streaming & video' },
@@ -323,8 +354,8 @@ const Skills = () => {
         eyebrow={l({ fr: 'Compétences', en: 'Skills' })}
         title={l({ fr: 'Ce que je sais faire', en: 'What I do' })}
         intro={l({
-          fr: 'Huit domaines, de la sécurité offensive au déploiement cloud. Choisissez un domaine pour voir le détail et les outils.',
-          en: 'Eight areas, from offensive security to cloud deployment. Pick an area to see the details and tools.',
+          fr: 'Neuf domaines, de la sécurité offensive au déploiement cloud. Choisissez un domaine pour voir le détail et les outils.',
+          en: 'Nine areas, from offensive security to cloud deployment. Pick an area to see the details and tools.',
         })}
       />
 
