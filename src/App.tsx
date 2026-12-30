@@ -19,6 +19,7 @@ import Footer         from './components/Footer'
 import WebPage        from './pages/WebPage'
 import RealisationsPage from './pages/RealisationsPage'
 import CvPage from './pages/CvPage'
+import FormationsPage from './pages/FormationsPage'
 
 function PortfolioPage() {
   useEffect(() => {
@@ -58,6 +59,7 @@ function App() {
           <Route path="/web" element={<WebPage />} />
           <Route path="/realisations" element={<RealisationsPage />} />
           <Route path="/cv" element={<CvPage />} />
+          <Route path="/formations" element={<FormationsPage />} />
           <Route path="/projects" element={<RealisationsPage />} />
         </Routes>
       </BrowserRouter>

@@ -24,7 +24,7 @@ const Experience = () => {
       <SectionHeader
         eyebrow={l({ fr: 'Parcours', en: 'Career' })}
         title={content.title || 'Expérience'}
-        intro={l({ fr: 'BSRQ Media depuis 2024, dont la mission Arianespace, et des missions indépendantes avec AJM Tech.', en: 'BSRQ Media since 2024, including the Arianespace assignment, plus freelance work with AJM Tech.' })}
+        intro={l({ fr: 'BSRQ Media depuis 2024, dont la mission Arianespace, et AJM Tech, mon activité indépendante, depuis 2023.', en: 'BSRQ Media since 2024, including the Arianespace assignment, and AJM Tech, my freelance business, since 2023.' })}
       />
 
       <ol className="border-t border-zinc-800/70">

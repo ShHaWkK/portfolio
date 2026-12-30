@@ -4,14 +4,14 @@ export default {
     command: "ls -la ~/experience/",
     experiences: [
       {
-        role: "Consultant infrastructure, web & DevSecOps (indépendant)",
+        role: "Fondateur, consultant et développeur",
         company: "AJM TECH",
-        period: "2026 - Aujourd'hui",
+        period: "2023 - Aujourd'hui",
         description: [
           "Sorbonne Université : migration et sécurisation de Matomo 5.11 pour 77 sites",
           "Migration Graylog terminée : environ 20 To, rétention, TLS, HAProxy, documentation",
           "SaaS de cartes de fidélité Apple Wallet et Google Wallet",
-          "Administration Linux et Docker, conseil et accompagnement des équipes"
+          "Plus de 15 clients du luxe, de la banque et du secteur public : live, e-commerce, réservation"
         ]
       },
       {
@@ -36,8 +36,8 @@ export default {
           "Threat hunting, playbooks SOAR, analyse de phishing et de malwares",
           "Plateforme de streaming multi-CDN : FastAPI, PostgreSQL, Next.js, AWS IVS",
           "Outils en Rust, Python et TypeScript, Azure Functions, Ansible",
-          "Clients grands comptes (luxe, banque, Michelin), tests E2E et de charge",
-          "Application iPad React Native déployée sur une trentaine de tablettes"
+          "Accompagnement de grands comptes, dont Michelin",
+          "Suivi Agile/Scrum sous Azure DevOps et préparation des mises en production"
         ]
       },
       {
@@ -97,14 +97,14 @@ export default {
     command: "ls -la ~/experience/",
     experiences: [
       {
-        role: "Infrastructure, web & DevSecOps consultant (freelance)",
+        role: "Founder, consultant and developer",
         company: "AJM TECH",
-        period: "2026 - Present",
+        period: "2023 - Present",
         description: [
           "Sorbonne Université: migration and hardening of Matomo 5.11 for 77 websites",
           "Completed Graylog migration: around 20 TB, retention, TLS, HAProxy, documentation",
           "Apple Wallet and Google Wallet loyalty card SaaS",
-          "Linux and Docker administration, consulting and team support"
+          "More than 15 luxury, banking and public sector clients: live, e-commerce, booking"
         ]
       },
       {
@@ -129,8 +129,8 @@ export default {
           "Threat hunting, SOAR playbooks, phishing and malware analysis",
           "Multi-CDN streaming platform: FastAPI, PostgreSQL, Next.js, AWS IVS",
           "Tooling in Rust, Python and TypeScript, Azure Functions, Ansible",
-          "Key accounts (luxury, banking, Michelin), E2E and load testing",
-          "React Native iPad app rolled out to around thirty tablets"
+          "Key account support, including Michelin",
+          "Agile/Scrum tracking in Azure DevOps and release preparation"
         ]
       },
       {
