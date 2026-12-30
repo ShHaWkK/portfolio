@@ -6,8 +6,10 @@ import { chromium } from 'playwright'
 
 const FILES = {
   data: 'CV_Alexandre_UZAN_Data_Infrastructure.pdf',
+  devsecops: 'CV_Alexandre_UZAN_DevSecOps.pdf',
   cyber: 'CV_Alexandre_UZAN_Cybersecurite_SOC.pdf',
-  dev: 'CV_Alexandre_UZAN_Developpeur_Fullstack.pdf',
+  web: 'CV_Alexandre_UZAN_Consultant_Web_TMA.pdf',
+  formateur: 'CV_Alexandre_UZAN_Formateur.pdf',
 }
 
 await mkdir('public/cv', { recursive: true })

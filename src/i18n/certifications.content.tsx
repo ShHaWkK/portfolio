@@ -6,7 +6,25 @@ export default {
     validationStatus: "Validé",
     certifications: [
       {
-        title: "Master Cybersécurité",
+        title: "Cisco CCNA",
+        issuer: "Cisco",
+        date: "Certification",
+        description: "Réseaux : routage, commutation et sécurité."
+      },
+      {
+        title: "Cisco Endpoint Security et Network Defense",
+        issuer: "Cisco",
+        date: "Certification",
+        description: "Protection des postes et défense des réseaux."
+      },
+      {
+        title: "IBM QRadar SIEM et Log Insights",
+        issuer: "IBM",
+        date: "Certification",
+        description: "Security QRadar SIEM Technical Sales Intermediate, et QRadar Log Insights Sales Foundation."
+      },
+      {
+        title: "Master 2 Cybersécurité",
         issuer: "ESGI Paris",
         date: "2025 - Actuellement",
         status: "En cours",
@@ -15,7 +33,7 @@ export default {
       {
         title: "Bachelor Cybersécurité (Mention Bien)",
         issuer: "ESGI Paris",
-        date: "2024 - 2025",
+        date: "2022 - 2025",
         description: "Spécialisation en développement sécurisé avec Python et analyse de vulnérabilités."
       },
       {
@@ -55,19 +73,19 @@ export default {
       command: "cat education.log",
       degrees: [
         {
-          title: "Master Cybersécurité",
+          title: "Master 2 Cybersécurité",
           institution: "ESGI",
-          period: "2025 - En cours",
+          period: "2025 - 2027 (en cours)",
           description: "Formation spécialisée en cybersécurité, tests d'intrusion, forensique numérique et gestion des risques."
         },
         {
           title: "Bachelor Cybersécurité (Mention Bien)",
           institution: "ESGI", 
-          period: "2024 - 2025",
+          period: "2022 - 2025",
           description: "Formation en développement sécurisé Python, analyse de vulnérabilités, sécurité applicative et modules Cloud & application Web (React, bases de données, Azure)."
         },
         {
-          title: "Licence de Droit",
+          title: "Licence de Droit (cursus suivi)",
           institution: "Université Paris Nord",
           period: "Septembre 2021 à novembre 2022",
           description: "Formation juridique avec spécialisation en droit du numérique et cybersécurité."
@@ -103,15 +121,34 @@ export default {
     validationStatus: "Validated",
     certifications: [
       {
-        title: "Master 1 Cybersecurity",
+        title: "Cisco CCNA",
+        issuer: "Cisco",
+        date: "Certification",
+        description: "Networking: routing, switching and security."
+      },
+      {
+        title: "Cisco Endpoint Security and Network Defense",
+        issuer: "Cisco",
+        date: "Certification",
+        description: "Endpoint protection and network defence."
+      },
+      {
+        title: "IBM QRadar SIEM and Log Insights",
+        issuer: "IBM",
+        date: "Certification",
+        description: "Security QRadar SIEM Technical Sales Intermediate, and QRadar Log Insights Sales Foundation."
+      },
+      {
+        title: "Master 2 Cybersecurity",
         issuer: "ESGI Paris",
-        date: "2025 - Current",
+        date: "2025 - 2027",
+        status: "In progress",
         description: "Advanced training in cybersecurity, penetration testing and systems security."
       },
       {
-        title: "Bachelor Cybersecurity ",
+        title: "Bachelor Cybersecurity (with honours)",
         issuer: "ESGI Paris",
-        date: "2024 - 2025",
+        date: "2022 - 2025",
         description: "Specialization in secure Python development and vulnerability analysis."
       },
       {
@@ -150,19 +187,19 @@ export default {
       command: "cat education.log",
       degrees: [
         {
-          title: "Master 1 Cybersecurity",
+          title: "Master 2 Cybersecurity",
           institution: "ESGI Paris",
-          period: "2023 -  Current",
+          period: "2025 - 2027 (in progress)",
           description: "Specialized training in cybersecurity, penetration testing, digital forensics and risk management."
         },
         {
-          title: "Bachelor Cybersecurity Python",
+          title: "Bachelor Cybersecurity",
           institution: "ESGI Paris",
-          period: "2022 - 2023",
+          period: "2022 - 2025",
           description: "Training in secure Python development, vulnerability analysis and application security."
         },
         {
-          title: "Law Degree",
+          title: "Law studies",
           institution: "Paris Nord University",
           period: "September 2021 to November 2022",
           description: "Legal training with specialization in digital law and cybersecurity."

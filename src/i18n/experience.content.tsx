@@ -4,80 +4,81 @@ export default {
     command: "ls -la ~/experience/",
     experiences: [
       {
-        role: "Ingénieur cybersécurité & développeur fullstack (indépendant)",
+        role: "Consultant infrastructure, web & DevSecOps (indépendant)",
         company: "AJM TECH",
-        period: "Missions 2026",
-        commandId: "EXP_0x05",
+        period: "2026 - Aujourd'hui",
         description: [
-          "Migration Matomo 4.11 vers 5.11 pour une université parisienne : Docker, documentation, formation",
-          "Migration Graylog terminée : centralisation de logs, environ 20 To de données",
-          "SaaS de cartes de fidélité Apple Wallet et Google Wallet, multi-commerçant",
-          "Supports de formation : Cyber Threat Intelligence et ISTQB Test Manager"
+          "Sorbonne Université : migration et sécurisation de Matomo 5.11 pour 77 sites",
+          "Migration Graylog terminée : environ 20 To, rétention, TLS, HAProxy, documentation",
+          "SaaS de cartes de fidélité Apple Wallet et Google Wallet",
+          "Administration Linux et Docker, conseil et accompagnement des équipes"
         ]
       },
       {
-        role: "Analyste SOC & développeur",
-        company: "BSRQ MEDIA",
-        period: "10/2025 - Aujourd'hui",
-        commandId: "EXP_0x00",
+        role: "Formateur technique (indépendant)",
+        company: "Organismes certifiés Qualiopi",
+        period: "06/2026 - 11/2026",
         description: [
-          "Clients grands comptes accompagnés, dont Arianespace et Michelin",
-          "CI/CD GitHub Actions : contrôles automatiques, déploiement ciblé en production, migrations de base",
-          "Supervision Grafana et InfluxDB, analytics Plausible sur ClickHouse",
+          "Une dizaine de sessions pour des professionnels",
+          "Docker, GitLab CI/CD, VMware, réseaux et infrastructure",
+          "Détection SOC, sécurité Windows, Cyber Threat Intelligence, OWASP",
+          "Conception des supports, des travaux pratiques et des évaluations"
+        ]
+      },
+      {
+        role: "Analyste SOC / DevSecOps",
+        company: "BSRQ MEDIA",
+        period: "09/2025 - Aujourd'hui",
+        description: [
+          "Pipelines de collecte et de corrélation de logs, tableaux de bord Grafana et Prometheus",
+          "CI/CD GitHub Actions : contrôles automatiques, déploiement ciblé, migrations de base",
+          "Surveillance SIEM (Wazuh, Elasticsearch, Kibana), triage et escalade",
+          "Threat hunting, playbooks SOAR, analyse de phishing et de malwares",
           "Plateforme de streaming multi-CDN : FastAPI, PostgreSQL, Next.js, AWS IVS",
-          "Tests unitaires, E2E Playwright et tests de charge k6",
-          "Application iPad React Native déployée sur une trentaine de tablettes",
-          "Surveillance SIEM, triage, investigation (EDR, IDS/IPS, pare-feu, logs)",
-          "Réponse à incident, threat hunting et playbooks (SOAR)",
-          "Audit interne et durcissement : SSH, Docker, secrets, en-têtes HTTP",
-          "Pipelines de collecte et corrélation (Azure, bases de données)"
+          "Outils en Rust, Python et TypeScript, Azure Functions, Ansible",
+          "Clients grands comptes (luxe, banque, Michelin), tests E2E et de charge",
+          "Application iPad React Native déployée sur une trentaine de tablettes"
+        ]
+      },
+      {
+        role: "Mission Arianespace : réseau, diffusion et support",
+        company: "BSRQ MEDIA · Kourou / Paris",
+        period: "2024 - Aujourd'hui",
+        description: [
+          "Liaisons Kourou - métropole pendant les lancements : VPN, fibre, satellite",
+          "Plateforme de centralisation des flux et des lives multi-plateformes",
+          "Supervision et sécurisation du réseau et de la diffusion",
+          "Support technique sur site"
         ]
       },
       {
         role: "Administrateur systèmes et réseaux",
         company: "BSRQ MEDIA",
-        period: "09/2024 - 10/2025",
-        commandId: "EXP_0x01",
+        period: "09/2024 - 08/2025",
         description: [
-          "Gestion d'infrastructures (Proxmox, Netgate, Aruba), sécurisation WiFi & Firewall",
-          "Installation/Configuration: Datacenter, support ticketing N1-2",
-          "Développement Web & Maintenance : Serveur + Test (Docker, Grafana, Jeedom)",
-          "Supervision avec Grafana, gestion Docker, automatisation"
+          "Durcissement selon l'ANSSI, automatisation Ansible",
+          "Proxmox, pare-feu Netgate, Wi-Fi Aruba et Netgear, VLAN",
+          "Migrations, correctifs, maintien en conditions opérationnelles, Docker",
+          "Datacenter, supervision (Zabbix, Nagios, Icinga 2), support N1/N2"
         ]
       },
       {
-        role: "Développeur Web (Stage)",
-        company: "First-Conseil et Conseil en Gestion",
-        period: "04/2023 - 08/2023",
-        commandId: "EXP_0x02",
+        role: "Développeur web (stages)",
+        company: "First Conseil",
+        period: "06-07/2023 et 06-08/2024",
         description: [
-          "Développement d'applications web avec Laravel, PHP, SQL",
-          "Prototypage Figma, application web Recette",
-          "Sécurisation entre le client et un serveur OpenSSH, Mise en place de fonctionnalités avancées"
+          "Applications web en React, TypeScript, PHP/Laravel, Python et SQL",
+          "Prototypage Figma, serveurs Nginx, Apache et Tomcat, sécurisation OpenSSH",
+          "Suivi de projet sous Jira, Salesforce et HubSpot"
         ]
       },
       {
-        role: "Audit et exploitation de défense WiFi (WEP, WPA2, WPS)",
-        company: "LAB_Security",
+        role: "Assistant gestion et support (stage)",
+        company: "HB MED DIFFUSION",
         period: "07/2020 - 08/2020",
-        commandId: "EXP_0x03",
         description: [
-          "Point d'accès de test pour la capture et l'analyse de paquets",
-          "Réalisation d'un Pentest sur l'infrastructure réseau",
-          "Exploitation de vulnérabilités WiFi, analyse de sécurité réseau",
-          "Rédaction de rapports de sécurité et recommandations"
-        ]
-      },
-      {
-        role: "Développement d'un honeypot de haute interaction",
-        company: "Projet Personnel",
-        period: "2019 - Présent",
-        commandId: "EXP_0x04",
-        description: [
-          "Conception d'un honeypot SSH utilisant VLAN pour capturer les attaques",
-          "Développement avec Docker, analyse comportementale des attaquants",
-          "Collecte et analyse de données d'intrusion",
-          "Amélioration continue de la détection des menaces"
+          "Gestion des clients et des stocks (EBP)",
+          "Analyse de données sous Excel"
         ]
       }
     ],
@@ -96,80 +97,81 @@ export default {
     command: "ls -la ~/experience/",
     experiences: [
       {
-        role: "Cybersecurity engineer & fullstack developer (freelance)",
+        role: "Infrastructure, web & DevSecOps consultant (freelance)",
         company: "AJM TECH",
-        period: "2026 assignments",
-        commandId: "EXP_0x05",
+        period: "2026 - Present",
         description: [
-          "Matomo 4.11 to 5.11 migration for a Paris university: Docker, documentation, training",
-          "Completed Graylog migration: log centralisation, around 20 TB of data",
-          "Multi-merchant loyalty card SaaS for Apple Wallet and Google Wallet",
-          "Training material: Cyber Threat Intelligence and ISTQB Test Manager"
+          "Sorbonne Université: migration and hardening of Matomo 5.11 for 77 websites",
+          "Completed Graylog migration: around 20 TB, retention, TLS, HAProxy, documentation",
+          "Apple Wallet and Google Wallet loyalty card SaaS",
+          "Linux and Docker administration, consulting and team support"
         ]
       },
       {
-        role: "SOC Analyst & Developer",
-        company: "BSRQ MEDIA",
-        period: "10/2025 - Present",
-        commandId: "EXP_0x00",
+        role: "Technical trainer (freelance)",
+        company: "Qualiopi-certified training providers",
+        period: "06/2026 - 11/2026",
         description: [
-          "Key accounts supported, including Arianespace and Michelin",
-          "GitHub Actions CI/CD: automated checks, targeted production deploys, database migrations",
-          "Grafana and InfluxDB monitoring, Plausible analytics on ClickHouse",
+          "Around ten sessions for professionals",
+          "Docker, GitLab CI/CD, VMware, networks and infrastructure",
+          "SOC detection, Windows security, Cyber Threat Intelligence, OWASP",
+          "Course material, hands-on labs and assessments"
+        ]
+      },
+      {
+        role: "SOC Analyst / DevSecOps",
+        company: "BSRQ MEDIA",
+        period: "09/2025 - Present",
+        description: [
+          "Log collection and correlation pipelines, Grafana and Prometheus dashboards",
+          "GitHub Actions CI/CD: automated checks, targeted deploys, database migrations",
+          "SIEM monitoring (Wazuh, Elasticsearch, Kibana), triage and escalation",
+          "Threat hunting, SOAR playbooks, phishing and malware analysis",
           "Multi-CDN streaming platform: FastAPI, PostgreSQL, Next.js, AWS IVS",
-          "Unit tests, Playwright E2E tests and k6 load tests",
-          "React Native iPad app rolled out to around thirty tablets",
-          "SIEM monitoring, triage and investigation (EDR, IDS/IPS, firewall, logs)",
-          "Incident response, threat hunting and playbooks (SOAR)",
-          "Internal audit and hardening: SSH, Docker, secrets, HTTP headers",
-          "Collection and correlation pipelines (Azure, databases)"
+          "Tooling in Rust, Python and TypeScript, Azure Functions, Ansible",
+          "Key accounts (luxury, banking, Michelin), E2E and load testing",
+          "React Native iPad app rolled out to around thirty tablets"
         ]
       },
       {
-        role: "System and Network Administrator",
+        role: "Arianespace assignment: network, broadcast and support",
+        company: "BSRQ MEDIA · Kourou / Paris",
+        period: "2024 - Present",
+        description: [
+          "Kourou to mainland France links during launches: VPN, fibre, satellite",
+          "Platform centralising feeds and multi-platform live streams",
+          "Network and broadcast monitoring and security",
+          "On-site technical support"
+        ]
+      },
+      {
+        role: "Systems and Network Administrator",
         company: "BSRQ MEDIA",
-        period: "09/2024 - 10/2025",
-        commandId: "EXP_0x01",
+        period: "09/2024 - 08/2025",
         description: [
-          "Infrastructure management (Proxmox, Netgate, Aruba), WiFi & Firewall security",
-          "Installation/Configuration: Datacenter, N1-2 ticketing support",
-          "Web Development & Maintenance: Server + Testing (Docker, Grafana, Jeedom)",
-          "Grafana monitoring, Docker management, automation"
+          "Hardening based on ANSSI guidance, Ansible automation",
+          "Proxmox, Netgate firewalls, Aruba and Netgear Wi-Fi, VLANs",
+          "Migrations, patching, operational maintenance, Docker",
+          "Datacenter, monitoring (Zabbix, Nagios, Icinga 2), L1/L2 support"
         ]
       },
       {
-        role: "Web Developer (Internship)",
-        company: "First-Conseil et Conseil en Gestion",
-        period: "04/2023 - 08/2023",
-        commandId: "EXP_0x02",
+        role: "Web Developer (internships)",
+        company: "First Conseil",
+        period: "06-07/2023 and 06-08/2024",
         description: [
-          "Web application development with Laravel, PHP, SQL",
-          "Figma prototyping, Recipe web application",
-          "Security between client and OpenSSH server, advanced features implementation"
+          "Web applications in React, TypeScript, PHP/Laravel, Python and SQL",
+          "Figma prototyping, Nginx, Apache and Tomcat servers, OpenSSH hardening",
+          "Project tracking with Jira, Salesforce and HubSpot"
         ]
       },
       {
-        role: "WiFi Defense Audit and Exploitation (WEP, WPA2, WPS)",
-        company: "LAB_Security",
+        role: "Management and support assistant (internship)",
+        company: "HB MED DIFFUSION",
         period: "07/2020 - 08/2020",
-        commandId: "EXP_0x03",
         description: [
-          "Test access point for packet capture and analysis",
-          "Network infrastructure penetration testing",
-          "WiFi vulnerability exploitation, network security analysis",
-          "Security report writing and recommendations"
-        ]
-      },
-      {
-        role: "High-Interaction Honeypot Development",
-        company: "Personal Project",
-        period: "2019 - Present",
-        commandId: "EXP_0x04",
-        description: [
-          "SSH honeypot design using VLAN to capture attacks",
-          "Docker development, attacker behavioral analysis",
-          "Intrusion data collection and analysis",
-          "Continuous threat detection improvement"
+          "Customer and stock management (EBP)",
+          "Data analysis in Excel"
         ]
       }
     ],

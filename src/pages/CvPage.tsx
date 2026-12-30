@@ -2,14 +2,14 @@ import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Download } from 'lucide-react'
 import { useL } from '../i18n/useL'
-import { CV_PROFILES, CV_JOBS, CV_PROJECTS, CV_EDUCATION, CV_INFO } from '../data/cv'
+import { CV_PROFILES, CV_SKILLS, CV_JOBS, CV_PROJECTS, CV_EDUCATION, CV_CERTIFICATIONS, CV_INFO } from '../data/cv'
 import { GITHUB_URL, LINKEDIN_URL } from '../config/profiles'
 
 const H2 = ({ children }: { children: string }) => (
   <h2 className="text-[15px] font-bold text-indigo-700 border-b border-zinc-300 pb-1 mt-7 mb-3 print:mt-5 print:mb-2 break-after-avoid">{children}</h2>
 )
 
-// /cv?poste=data|cyber|dev : une version par type de poste, imprimable en A4.
+// /cv?poste=data|devsecops|cyber|web|formateur : une version par type de poste, imprimable en A4.
 const CvPage = () => {
   const l = useL()
   const [params, setParams] = useSearchParams()
@@ -70,7 +70,7 @@ const CvPage = () => {
 
           <H2>Compétences</H2>
           <ul className="space-y-1">
-            {cv.skills.map(s => (
+            {cv.skills.map(id => CV_SKILLS[id]).map(s => (
               <li key={s.label}><strong className="text-zinc-950">{s.label} :</strong> {s.items}</li>
             ))}
           </ul>
@@ -104,11 +104,18 @@ const CvPage = () => {
           </ul>
 
           <div className="break-inside-avoid">
-            <H2>Formation et certification</H2>
+            <H2>Formation</H2>
             <ul className="space-y-1">
               {CV_EDUCATION.map(e => (
                 <li key={e.title}><strong className="text-zinc-950">{e.title} :</strong> {e.period}</li>
               ))}
+            </ul>
+          </div>
+
+          <div className="break-inside-avoid">
+            <H2>Certifications</H2>
+            <ul className="list-disc pl-5 space-y-1 marker:text-zinc-400">
+              {CV_CERTIFICATIONS.map(c => <li key={c}>{c}</li>)}
             </ul>
           </div>
 
