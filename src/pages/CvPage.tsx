@@ -6,7 +6,7 @@ import { CV_PROFILES, CV_JOBS, CV_PROJECTS, CV_EDUCATION, CV_INFO } from '../dat
 import { GITHUB_URL, LINKEDIN_URL } from '../config/profiles'
 
 const H2 = ({ children }: { children: string }) => (
-  <h2 className="text-[15px] font-bold text-indigo-700 border-b border-zinc-300 pb-1 mt-7 mb-3 break-after-avoid">{children}</h2>
+  <h2 className="text-[15px] font-bold text-indigo-700 border-b border-zinc-300 pb-1 mt-7 mb-3 print:mt-5 print:mb-2 break-after-avoid">{children}</h2>
 )
 
 // /cv?poste=data|cyber|dev : une version par type de poste, imprimable en A4.
@@ -21,7 +21,7 @@ const CvPage = () => {
 
   return (
     <div className="min-h-screen bg-[#0D1117] print:bg-white">
-      <style>{'@page { size: A4; margin: 14mm 15mm; } @media print { html, body { background: #fff !important; } }'}</style>
+      <style>{'@page { size: A4; margin: 12mm 15mm; } @media print { html, body { background: #fff !important; } }'}</style>
 
       <header className="print:hidden border-b border-white/[0.06]">
         <div className="max-w-[860px] mx-auto px-5 py-5 flex flex-wrap items-center gap-4">
@@ -60,7 +60,7 @@ const CvPage = () => {
           <p className="mt-2 text-zinc-600 flex flex-wrap gap-x-4 gap-y-0.5 [&_a]:underline [&_a]:underline-offset-2">
             <span>Paris</span>
             <a href="mailto:auzan@ajmtech.fr">auzan@ajmtech.fr</a>
-            <a href={LINKEDIN_URL}>linkedin.com/in/alexandre-uzan</a>
+            <a href={LINKEDIN_URL}>LinkedIn</a>
             <a href={GITHUB_URL}>github.com/ShHaWkK</a>
             <a href="https://ajmtech.fr">ajmtech.fr</a>
           </p>
@@ -78,14 +78,14 @@ const CvPage = () => {
           <H2>Expérience</H2>
           <div className="space-y-5">
             {CV_JOBS.map(job => (
-              <section key={job.company + job.period} className="break-inside-avoid">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <section key={job.company + job.period}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 break-after-avoid">
                   <h3 className="font-bold text-zinc-950">{job.title}</h3>
                   <p className="text-zinc-600">{job.period}</p>
                 </div>
-                <p className="font-medium text-indigo-700">{job.company}</p>
+                <p className="font-medium text-indigo-700 break-after-avoid">{job.company}</p>
                 <ul className="list-disc pl-5 mt-1.5 space-y-1 marker:text-zinc-400">
-                  {job.points.filter(p => p.roles.includes(cv.id)).map(p => <li key={p.text}>{p.text}</li>)}
+                  {job.points.filter(p => p.roles.includes(cv.id)).map(p => <li key={p.text} className="break-inside-avoid">{p.text}</li>)}
                 </ul>
               </section>
             ))}
@@ -104,7 +104,7 @@ const CvPage = () => {
           </ul>
 
           <div className="break-inside-avoid">
-            <H2>Formation</H2>
+            <H2>Formation et certification</H2>
             <ul className="space-y-1">
               {CV_EDUCATION.map(e => (
                 <li key={e.title}><strong className="text-zinc-950">{e.title} :</strong> {e.period}</li>

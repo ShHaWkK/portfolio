@@ -179,17 +179,19 @@ const DOMAINS: Domain[] = [
     },
     points: {
       fr: [
-        'AWS : WAF, RDS, S3, CloudFront, IVS, SES, SNS',
+        'AWS : ECS Fargate, RDS, S3, CloudFront, WAF, IVS, SES',
         'Azure Functions et pipelines de collecte',
-        'CI/CD GitHub Actions, déploiements Vercel / Render',
+        'CI/CD GitHub Actions : lint, tests E2E, déploiement ciblé',
+        'Supervision Grafana / InfluxDB',
         'Docker Compose, reverse proxy, TLS',
         'Tests de charge (k6) avant les pics de trafic',
         'Infrastructure as Code avec Terraform',
       ],
       en: [
-        'AWS: WAF, RDS, S3, CloudFront, IVS, SES, SNS',
+        'AWS: ECS Fargate, RDS, S3, CloudFront, WAF, IVS, SES',
         'Azure Functions and data collection pipelines',
-        'GitHub Actions CI/CD, Vercel / Render deployments',
+        'GitHub Actions CI/CD: lint, E2E tests, targeted deploys',
+        'Grafana / InfluxDB monitoring',
         'Docker Compose, reverse proxies, TLS',
         'Load testing (k6) ahead of traffic peaks',
         'Infrastructure as Code with Terraform',
@@ -198,7 +200,7 @@ const DOMAINS: Domain[] = [
     tools: [
       t('AWS', { ...siAmazonaws, hex: 'FF9900' }), t('Azure', siMicrosoftazure), t('Vercel', siVercel),
       t('Cloudflare', siCloudflare), t('OVHcloud', siOvh), t('Render', siRender), t('Terraform', siTerraform),
-      t('GitHub Actions', siGithubactions), t('Docker', siDocker), t('k6'),
+      t('GitHub Actions', siGithubactions), t('Docker', siDocker), t('Grafana', siGrafana), t('Playwright'), t('k6'),
     ],
   },
   {
@@ -206,13 +208,14 @@ const DOMAINS: Domain[] = [
     icon: Database,
     title: { fr: 'Données & logs', en: 'Data & logs' },
     summary: {
-      fr: 'Collecte, centralisation et exploitation de données techniques, avec une migration Graylog d’environ 20 To en cours.',
-      en: 'Collecting, centralising and using technical data, with a Graylog migration of around 20 TB under way.',
+      fr: 'Collecte, centralisation et exploitation de données techniques : logs, métriques et audience.',
+      en: 'Collecting, centralising and using technical data: logs, metrics and audience.',
     },
     points: {
       fr: [
         'Pipelines de collecte et de corrélation d’événements (Azure)',
         'Centralisation de logs : Graylog, Elastic, Wazuh',
+        'Métriques InfluxDB et analytics ClickHouse',
         'Bases PostgreSQL et MySQL, ORM Prisma',
         'APIs de données avec FastAPI et Node.js',
         'Suivi d’audience en temps réel et exports CSV / Excel',
@@ -221,6 +224,7 @@ const DOMAINS: Domain[] = [
       en: [
         'Event collection and correlation pipelines (Azure)',
         'Log centralisation: Graylog, Elastic, Wazuh',
+        'InfluxDB metrics and ClickHouse analytics',
         'PostgreSQL and MySQL databases, Prisma ORM',
         'Data APIs with FastAPI and Node.js',
         'Real-time audience tracking and CSV / Excel exports',
@@ -229,7 +233,7 @@ const DOMAINS: Domain[] = [
     },
     tools: [
       t('Python', siPython), t('PostgreSQL', siPostgresql), t('MySQL', siMysql), t('Prisma', siPrisma), t('FastAPI', siFastapi),
-      t('Graylog'), t('Elastic', siElastic), t('Grafana', siGrafana), t('Azure Functions', siMicrosoftazure),
+      t('InfluxDB', siInfluxdb), t('ClickHouse'), t('Matomo'), t('Graylog'), t('Elastic', siElastic), t('Grafana', siGrafana), t('Azure Functions', siMicrosoftazure),
     ],
   },
   {

@@ -243,7 +243,7 @@ export const PROJECTS: ClientProject[] = [
       '/images/showcase/valentino/confrm.png',
       '/images/showcase/valentino/mail.png',
     ],
-    year: '2025',
+    year: '2026',
     confidential: true,
     accent: '#B5121B',
   },

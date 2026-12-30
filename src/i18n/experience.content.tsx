@@ -6,13 +6,13 @@ export default {
       {
         role: "Ingénieur cybersécurité & développeur fullstack (indépendant)",
         company: "AJM TECH",
-        period: "2023 - Aujourd'hui",
+        period: "Missions 2026",
         commandId: "EXP_0x05",
         description: [
-          "Migration Graylog en cours : centralisation de logs, environ 20 To de données",
-          "Plateformes de réservation et billetterie : PostgreSQL, quotas, QR code, exports Excel",
-          "Architectures AWS de production : WAF, RDS, reverse proxy, haute disponibilité",
-          "Tests de charge et sécurisation avant les pics de connexion"
+          "Migration Matomo 4.11 vers 5.11 pour une université parisienne : Docker, documentation, formation",
+          "Migration Graylog terminée : centralisation de logs, environ 20 To de données",
+          "SaaS de cartes de fidélité Apple Wallet et Google Wallet, multi-commerçant",
+          "Supports de formation : Cyber Threat Intelligence et ISTQB Test Manager"
         ]
       },
       {
@@ -21,12 +21,15 @@ export default {
         period: "10/2025 - Aujourd'hui",
         commandId: "EXP_0x00",
         description: [
-          "Surveillance SIEM en temps réel, triage et escalade des incidents",
-          "Investigation des événements de sécurité (EDR, IDS/IPS, Firewall, logs)",
-          "Threat hunting et création de playbooks d’intervention (SOAR)",
-          "Analyse phishing/malwares et rédaction de rapports d’incident",
-          "Développement d’outils et automatisations (TSX/React, Prisma, Azure Functions)",
-          "Scripts et services orientés sécurité en Rust et Python",
+          "Clients grands comptes accompagnés, dont Arianespace et Michelin",
+          "CI/CD GitHub Actions : contrôles automatiques, déploiement ciblé en production, migrations de base",
+          "Supervision Grafana et InfluxDB, analytics Plausible sur ClickHouse",
+          "Plateforme de streaming multi-CDN : FastAPI, PostgreSQL, Next.js, AWS IVS",
+          "Tests unitaires, E2E Playwright et tests de charge k6",
+          "Application iPad React Native déployée sur une trentaine de tablettes",
+          "Surveillance SIEM, triage, investigation (EDR, IDS/IPS, pare-feu, logs)",
+          "Réponse à incident, threat hunting et playbooks (SOAR)",
+          "Audit interne et durcissement : SSH, Docker, secrets, en-têtes HTTP",
           "Pipelines de collecte et corrélation (Azure, bases de données)"
         ]
       },
@@ -95,13 +98,13 @@ export default {
       {
         role: "Cybersecurity engineer & fullstack developer (freelance)",
         company: "AJM TECH",
-        period: "2023 - Present",
+        period: "2026 assignments",
         commandId: "EXP_0x05",
         description: [
-          "Ongoing Graylog migration: log centralisation, around 20 TB of data",
-          "Booking and ticketing platforms: PostgreSQL, quotas, QR codes, Excel exports",
-          "Production AWS architectures: WAF, RDS, reverse proxy, high availability",
-          "Load testing and hardening ahead of traffic peaks"
+          "Matomo 4.11 to 5.11 migration for a Paris university: Docker, documentation, training",
+          "Completed Graylog migration: log centralisation, around 20 TB of data",
+          "Multi-merchant loyalty card SaaS for Apple Wallet and Google Wallet",
+          "Training material: Cyber Threat Intelligence and ISTQB Test Manager"
         ]
       },
       {
@@ -110,12 +113,15 @@ export default {
         period: "10/2025 - Present",
         commandId: "EXP_0x00",
         description: [
-          "Real-time SIEM monitoring, incident triage and escalation",
-          "Investigation of security events (EDR, IDS/IPS, firewall, logs)",
-          "Threat hunting and response playbooks (SOAR)",
-          "Phishing/malware analysis and incident reports",
-          "Tooling and automation development (TSX/React, Prisma, Azure Functions)",
-          "Security-oriented scripts and services in Rust and Python",
+          "Key accounts supported, including Arianespace and Michelin",
+          "GitHub Actions CI/CD: automated checks, targeted production deploys, database migrations",
+          "Grafana and InfluxDB monitoring, Plausible analytics on ClickHouse",
+          "Multi-CDN streaming platform: FastAPI, PostgreSQL, Next.js, AWS IVS",
+          "Unit tests, Playwright E2E tests and k6 load tests",
+          "React Native iPad app rolled out to around thirty tablets",
+          "SIEM monitoring, triage and investigation (EDR, IDS/IPS, firewall, logs)",
+          "Incident response, threat hunting and playbooks (SOAR)",
+          "Internal audit and hardening: SSH, Docker, secrets, HTTP headers",
           "Collection and correlation pipelines (Azure, databases)"
         ]
       },

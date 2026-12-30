@@ -16,7 +16,7 @@ const INFO = [
     icon: Linkedin,
     key: 'linkedin',
     value: 'alexandre-uzan',
-    href: 'https://linkedin.com/in/alexandre-uzan',
+    href: 'https://www.linkedin.com/in/alexandre-uzan-b65923256/',
     color: '#818CF8',
   },
   {
